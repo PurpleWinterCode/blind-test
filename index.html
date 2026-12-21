@@ -69,6 +69,8 @@ form.search button{flex:none}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 16px}
 .opts button{padding:0}
 .opts button.on{background:var(--acc);color:#fff}
+.opts.chips{display:flex;flex-wrap:wrap}
+.opts.chips button{padding:0 14px;flex:1 1 auto}
 #go{width:100%;min-height:60px;font-size:18px}
 #play{display:none;text-align:center}
 #play.on{display:block}
@@ -103,6 +105,8 @@ form.search button{flex:none}
 <section class="view on" id="v-game">
   <div id="setup">
     <div class="card">
+      <div id="catWrap"><h2>Catégories</h2>
+      <div class="opts chips" id="optCats"></div></div>
       <h2>Nombre de morceaux</h2>
       <div class="opts" id="optCount"></div>
       <h2>Durée de l'extrait</h2>
@@ -150,7 +154,18 @@ form.search button{flex:none}
 </section>
 
 <!-- ====== AJOUTER ====== -->
+<style>
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 18px}
+.cats button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:64px;padding:8px 14px;gap:2px}
+.cats button small{font-weight:500;font-size:13px;color:var(--mute)}
+.cats button.done small{color:var(--ok)}
+.cats button.busy{background:var(--acc);color:#fff}.cats button.busy small{color:#fff}
+.sub{margin:6px 0 8px}
+</style>
 <section class="view" id="v-add">
+  <h2 class="sub">Catégories prêtes</h2>
+  <div class="cats" id="cats"></div>
+  <h2 class="sub">Recherche</h2>
   <form class="search" id="searchForm">
     <input type="search" id="q" placeholder="Titre, artiste, ou lien Deezer" autocomplete="off" enterkeyhint="search">
     <button class="pri" aria-label="Rechercher">🔍</button>
@@ -240,6 +255,7 @@ input[type=range]{width:100%;height:48px;accent-color:var(--acc)}
 </style>
 <div id="toast"></div>
 
+<script src="cats.js"></script>
 <script>
 {
 /* ---------- Outils ---------- */
@@ -281,13 +297,16 @@ const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', 
 
 /* ---------- État ---------- */
 let lib = load('bt.lib', []);
-let prefs = { count: 10, len: 15, show: 5, theme: 'dark', ...load('bt.prefs', {}) };
+let prefs = { count: 10, len: 15, show: 5, theme: 'dark', cats: [], ...load('bt.prefs', {}) };
 let game = load('bt.game', null);
 const saveLib = () => { save('bt.lib', lib); $('libCount').textContent = lib.length + ' morceau' + (lib.length > 1 ? 'x' : ''); };
 const savePrefs = () => save('bt.prefs', prefs);
 const saveGame = () => save('bt.game', game);
 const inLib = id => lib.some(t => t.id === id);
 const byId = id => lib.find(t => t.id === id);
+const CATS = window.BT_CATS || [];
+const catName = id => CATS.find(c => c.id === id)?.name || id;
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /* ---------- Thème ---------- */
 function applyTheme() {
@@ -305,6 +324,7 @@ function show(v) {
   $('title').textContent = titles[v];
   if (v === 'lib') renderLib(true);
   if (v === 'game') renderSetup();
+  if (v === 'add') renderCats();
   if (v !== 'add') stopPreview();
   window.scrollTo(0, 0);
 }
@@ -387,13 +407,59 @@ $('results').addEventListener('click', e => {
   saveLib(); renderResults();
 });
 
+/* ---------- Catégories prêtes ---------- */
+const BAD = /karaoke|instrumental version|originally performed|in the style of|tribute|made famous|cover version|8 ?bit|lullaby|berceuse/;
+function pick(list, title, artist) {
+  const nt = N(title), na = N(artist);
+  const ok = (list || []).filter(t => t.preview && t.readable !== false && !BAD.test(N(t.title + ' ' + t.artist?.name + ' ' + t.album?.title)));
+  const titleOk = t => { const a = N(t.title), b = N(t.title_short); return a === nt || b === nt || a.startsWith(nt) || (b.length > 3 && nt.startsWith(b)); };
+  const artOk = t => { const x = N(t.artist?.name); return !na || x.includes(na) || na.includes(x); };
+  return ok.find(t => titleOk(t) && artOk(t)) || null;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let importing = null;
+function renderCats() {
+  $('cats').innerHTML = CATS.map(c => {
+    const have = lib.filter(t => (t.cats || []).includes(c.id)).length;
+    const total = c.list.trim().split('\n').length;
+    const busy = importing?.id === c.id;
+    const sub = busy ? `Import… ${importing.done} / ${total}` : have ? `${have} morceaux · Mettre à jour` : `≈ ${total} titres`;
+    return `<button data-cat="${c.id}" class="${busy ? 'busy' : have ? 'done' : ''}">${esc(c.name)}<small>${sub}</small></button>`;
+  }).join('');
+}
+async function importCat(id) {
+  if (importing) return toast('Un import est déjà en cours');
+  if (!navigator.onLine) return toast('Connexion nécessaire');
+  const c = CATS.find(x => x.id === id); if (!c) return;
+  const lines = c.list.trim().split('\n').map(l => l.split('|'));
+  importing = { id, done: 0 }; renderCats();
+  let added = 0, missed = [];
+  for (const [artist = '', title = ''] of lines) {
+    try {
+      let d = await dz('/search', { q: `${artist} ${title} ${artist ? '' : c.hint || ''}`.trim(), limit: 15 });
+      let hit = pick(d.data, title, artist);
+      if (!hit) { await wait(150); d = await dz('/search', { q: `track:"${title}"` + (artist ? ` artist:"${artist}"` : ''), limit: 15 }); hit = pick(d.data, title, artist); }
+      if (hit) {
+        let t = byId(hit.id);
+        if (!t) { t = toTrack(hit); lib.push(t); added++; }
+        t.cats = [...new Set([...(t.cats || []), id])];
+      } else missed.push(title);
+    } catch (e) { if (e.message === 'offline') break; missed.push(title); }
+    importing.done++; renderCats();
+    await wait(150);
+  }
+  saveLib(); importing = null; renderCats();
+  toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
+}
+$('cats').addEventListener('click', e => { const id = e.target.closest('button')?.dataset.cat; if (id) importCat(id); });
+
 /* ---------- Bibliothèque (chargement progressif) ---------- */
 let libShown = 0, libRows = [];
 const PAGE = 40;
 function renderLib(reset) {
   if (reset) {
     const f = $('libFilter').value.trim().toLowerCase();
-    libRows = lib.filter(t => !f || (t.title + ' ' + t.artist).toLowerCase().includes(f)).reverse();
+    libRows = lib.filter(t => !f || (t.title + ' ' + t.artist + ' ' + (t.cats || []).map(catName).join(' ')).toLowerCase().includes(f)).reverse();
     libShown = 0; $('libList').innerHTML = '';
     if (!libRows.length) { $('libList').innerHTML = `<div class="empty">${lib.length ? 'Aucun morceau ne correspond.' : 'Bibliothèque vide. Va dans « Ajouter » pour chercher des musiques.'}</div>`; return; }
   }
@@ -402,7 +468,7 @@ function renderLib(reset) {
   $('libList').insertAdjacentHTML('beforeend', part.map(t => `
     <div class="row" data-id="${t.id}">
       ${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
-      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>${t.start ? `<span class="tag">Début à ${fmt(t.start)}</span>` : ''}</div>
+      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>${(t.cats || []).length ? `<span class="tag" style="color:var(--mute)">${esc(t.cats.map(catName).join(', '))}</span> ` : ''}${t.start ? `<span class="tag">Début à ${fmt(t.start)}</span>` : ''}</div>
       <button data-tc="${t.id}" aria-label="Régler le début">⏱</button>
     </div>`).join(''));
 }
@@ -452,7 +518,12 @@ $('tcDel').addEventListener('click', async () => {
 
 /* ---------- Partie ---------- */
 const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30], SHOWS = [3, 5, 8, 10];
+const pool = () => { const sel = prefs.cats.filter(c => lib.some(t => (t.cats || []).includes(c))); return sel.length ? lib.filter(t => (t.cats || []).some(c => sel.includes(c))) : lib; };
 function renderSetup() {
+  const present = CATS.filter(c => lib.some(t => (t.cats || []).includes(c.id)));
+  $('catWrap').style.display = present.length ? '' : 'none';
+  const sel = prefs.cats.filter(id => present.some(c => c.id === id));
+  $('optCats').innerHTML = `<button data-k="" class="${sel.length ? '' : 'on'}">Toutes</button>` + present.map(c => `<button data-k="${c.id}" class="${sel.includes(c.id) ? 'on' : ''}">${esc(c.name)}</button>`).join('');
   const inGame = game && game.i < game.queue.length;
   $('setup').style.display = inGame || game?.done ? 'none' : '';
   $('play').classList.toggle('on', !!inGame);
@@ -460,10 +531,18 @@ function renderSetup() {
   $('optCount').innerHTML = COUNTS.map(c => `<button data-c="${c}" class="${prefs.count === c ? 'on' : ''}">${c || 'Tous'}</button>`).join('');
   $('optLen').innerHTML = LENS.map(l => `<button data-l="${l}" class="${prefs.len === l ? 'on' : ''}">${l} s</button>`).join('');
   $('optShow').innerHTML = SHOWS.map(v => `<button data-w="${v}" class="${prefs.show === v ? 'on' : ''}">${v} s</button>`).join('');
-  $('go').disabled = !lib.length;
-  $('goHint').textContent = lib.length ? `${lib.length} morceaux dans la bibliothèque, tirés au hasard.` : 'Ajoute d\'abord des musiques dans « Ajouter ».';
+  const n = pool().length;
+  $('go').disabled = !n;
+  $('goHint').textContent = n ? `${n} morceaux disponibles, tirés au hasard.` : 'Ajoute d\'abord des musiques dans « Ajouter ».';
 }
 $('optCount').addEventListener('click', e => { const c = e.target.closest('button')?.dataset.c; if (c != null) { prefs.count = +c; savePrefs(); renderSetup(); } });
+$('optCats').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.k;
+  if (!k) prefs.cats = [];
+  else prefs.cats = prefs.cats.includes(k) ? prefs.cats.filter(x => x !== k) : [...prefs.cats, k];
+  savePrefs(); renderSetup();
+});
 $('optShow').addEventListener('click', e => { const w = e.target.closest('button')?.dataset.w; if (w) { prefs.show = +w; savePrefs(); renderSetup(); } });
 $('optLen').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (l) { prefs.len = +l; savePrefs(); renderSetup(); } });
 
@@ -580,7 +659,7 @@ if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('nexttrack', () => $('next').click());
 }
 function startGame() {
-  const ids = shuffle(lib.map(t => t.id));
+  const ids = shuffle(pool().map(t => t.id));
   game = { queue: prefs.count ? ids.slice(0, prefs.count) : ids, i: 0, len: prefs.len, revealed: false, done: false };
   nxt.dataset.id = cur.dataset.id = '';
   goTo(0);

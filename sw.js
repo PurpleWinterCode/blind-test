@@ -1,7 +1,7 @@
 // Service worker : garde l'application et les pochettes disponibles hors connexion.
-const APP = 'bt-app-v2';
+const APP = 'bt-app-v3';
 const IMG = 'bt-img-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './cats.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
