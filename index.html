@@ -438,7 +438,12 @@ const BAD = /karaoke|instrumental version|originally performed|in the style of|t
 function pick(list, title, artist) {
   const nt = N(title), na = N(artist);
   const ok = (list || []).filter(t => t.preview && t.readable !== false && !isRemix(t) && !BAD.test(N(t.title + ' ' + t.artist?.name + ' ' + t.album?.title)));
-  const titleOk = t => { const a = N(t.title), b = N(t.title_short); return a === nt || b === nt || a.startsWith(nt) || (b.length > 3 && nt.startsWith(b)); };
+  const strip = x => x.replace(/^(generique|theme|bande originale)( (de|du|des|d))? /, '');
+  const titleOk = t => {
+    const a = strip(N(t.title)), b = strip(N(t.title_short));
+    if (a === nt || b === nt || a.startsWith(nt) || (b.length > 3 && nt.startsWith(b))) return true;
+    return !na && nt.length >= 5 && a.includes(nt); // titres de génériques : « Olive et Tom (générique TV) »…
+  };
   const artOk = t => { const x = N(t.artist?.name); return !na || x.includes(na) || na.includes(x); };
   const exact = t => N(t.title) === nt || N(t.title_short) === nt;
   return ok.find(t => exact(t) && artOk(t)) || ok.find(t => titleOk(t) && artOk(t)) || null;
