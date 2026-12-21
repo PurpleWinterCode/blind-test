@@ -353,7 +353,10 @@ const CATS = window.BT_CATS || [];
 let myCats = load('bt.mycats', []);
 const saveMy = () => save('bt.mycats', myCats);
 // Catégories proposées d'office, modifiables et supprimables comme les autres.
-const SEEDS = [{ id: 'u-ami1', name: 'Sélection d\'un ami', list: '@Gloryhammer\n@Powerwolf\n@Eluveitie\n@Sabaton\n@Elarion' }];
+const SEEDS = [
+  { id: 'u-ami1', name: 'Sélection d\'un ami', list: '@Gloryhammer\n@Powerwolf\n@Eluveitie\n@Sabaton\n@Elarion' },
+  { id: 'u-paul', name: 'Paul', list: '@The HU' },
+];
 { const done = load('bt.seeds', []); const add = SEEDS.filter(x => !done.includes(x.id) && !myCats.some(c => c.id === x.id));
   if (add.length) { myCats.push(...add.map(x => ({ ...x }))); saveMy(); }
   save('bt.seeds', [...new Set([...done, ...SEEDS.map(x => x.id)])]); }
