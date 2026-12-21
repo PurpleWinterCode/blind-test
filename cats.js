@@ -189,163 +189,163 @@ Vald|Désaccordé
 Fonky Family|Art de rue
 ` },
 { id: 'anime', name: 'Animes', list: `
-LiSA|Gurenge
-TK from Ling tosite sigure|unravel
-Yoko Takahashi|A Cruel Angel's Thesis
-Ikimonogakari|Blue Bird
-Linked Horizon|Guren no Yumiya
-Linked Horizon|Shinzou wo Sasageyo!
-YUI|Again
-KANA-BOON|Silhouette
-Eve|Kaikai Kitan
-YOASOBI|Idol
-Hironobu Kageyama|Cha-La Head-Cha-La
-Hiroshi Kitadani|We Are!
-Kenshi Yonezu|Peace Sign
-Kenshi Yonezu|KICK BACK
-Mrs. GREEN APPLE|Inferno
-King Gnu|SPECIALZ
-Creepy Nuts|Bling-Bang-Bang-Born
-Seatbelts|Tank!
-JUDY AND MARY|Sobakasu
-L'Arc~en~Ciel|Ready Steady Go
-ASIAN KUNG-FU GENERATION|Haruka Kanata
-ASIAN KUNG-FU GENERATION|Rewrite
-Kanako Itou|Hacking to the Gate
-Official HIGE DANdism|Mixed Nuts
-FLOW|COLORS
-FLOW|Sign
-UVERworld|Odd Future
-Minami|Kawaki wo Ameku
-Hikaru Utada|One Last Kiss
+LiSA|Gurenge|Demon Slayer
+TK from Ling tosite sigure|unravel|Tokyo Ghoul
+Yoko Takahashi|A Cruel Angel's Thesis|Neon Genesis Evangelion
+Ikimonogakari|Blue Bird|Naruto Shippuden
+Linked Horizon|Guren no Yumiya|L'Attaque des Titans
+Linked Horizon|Shinzou wo Sasageyo!|L'Attaque des Titans
+YUI|Again|Fullmetal Alchemist: Brotherhood
+KANA-BOON|Silhouette|Naruto Shippuden
+Eve|Kaikai Kitan|Jujutsu Kaisen
+YOASOBI|Idol|Oshi no Ko
+Hironobu Kageyama|Cha-La Head-Cha-La|Dragon Ball Z
+Hiroshi Kitadani|We Are!|One Piece
+Kenshi Yonezu|Peace Sign|My Hero Academia
+Kenshi Yonezu|KICK BACK|Chainsaw Man
+Mrs. GREEN APPLE|Inferno|Fire Force
+King Gnu|SPECIALZ|Jujutsu Kaisen
+Creepy Nuts|Bling-Bang-Bang-Born|Mashle
+Seatbelts|Tank!|Cowboy Bebop
+JUDY AND MARY|Sobakasu|Kenshin le vagabond
+L'Arc~en~Ciel|Ready Steady Go|Fullmetal Alchemist
+ASIAN KUNG-FU GENERATION|Haruka Kanata|Naruto
+ASIAN KUNG-FU GENERATION|Rewrite|Fullmetal Alchemist
+Kanako Itou|Hacking to the Gate|Steins;Gate
+Official HIGE DANdism|Mixed Nuts|Spy x Family
+FLOW|COLORS|Code Geass
+FLOW|Sign|Naruto Shippuden
+UVERworld|Odd Future|My Hero Academia
+Minami|Kawaki wo Ameku|Domestic Girlfriend
+Hikaru Utada|One Last Kiss|Evangelion 3.0+1.0
 ` },
 { id: 'jeunesse', name: 'Génériques jeunesse', hint: 'générique', list: `
-Bernard Minet|Les Chevaliers du Zodiaque
-Bernard Minet|Dragon Ball Z
-Jean-Jacques Debout|Capitaine Flam
-Noam|Goldorak
-Claude Lombard|Les Mystérieuses Cités d'or
+Bernard Minet|Les Chevaliers du Zodiaque|Les Chevaliers du Zodiaque
+Bernard Minet|Dragon Ball Z|Dragon Ball Z
+Jean-Jacques Debout|Capitaine Flam|Capitaine Flam
+Noam|Goldorak|Goldorak
+Claude Lombard|Les Mystérieuses Cités d'or|Les Mystérieuses Cités d'or
 Chantal Goya|Bécassine, c'est ma cousine
-|Pokémon, attrapez-les tous
-|Il était une fois la vie
-|Inspecteur Gadget
-|Les Schtroumpfs
-|Bob l'éponge
-|Totally Spies
-|Code Lyoko
-|Les Razmoket
-|Les Mondes Engloutis
+|Pokémon, attrapez-les tous|Pokémon
+|Il était une fois la vie|Il était une fois… la Vie
+|Inspecteur Gadget|Inspecteur Gadget
+|Les Schtroumpfs|Les Schtroumpfs
+|Bob l'éponge|Bob l'éponge
+|Totally Spies|Totally Spies!
+|Code Lyoko|Code Lyoko
+|Les Razmoket|Les Razmoket
+|Les Mondes Engloutis|Les Mondes engloutis
 ` },
 { id: 'series', name: 'Séries', list: `
-Ramin Djawadi|Game of Thrones
-The Rembrandts|I'll Be There for You
-Kyle Dixon|Stranger Things
-Danny Elfman|The Simpsons Theme
-Angelo Badalamenti|Twin Peaks Theme
-Jace Everett|Bad Things
-Alabama 3|Woke Up This Morning
-Massive Attack|Teardrop
-Mark Snow|The X-Files
-Nick Cave & The Bad Seeds|Red Right Hand
-Rodrigo Amarante|Tuyo
-Manu Pilas|Bella Ciao
-Rolfe Kent|Dexter Main Title
-Ramin Djawadi|Westworld
-The Cramps|Goo Goo Muck
-They Might Be Giants|Boss of Me
-Lazlo Bane|Superman
-Barenaked Ladies|History of Everything
-Nerf Herder|Buffy the Vampire Slayer Theme
-Love Spit Love|How Soon Is Now?
-Remy Zero|Save Me
-Gavin DeGraw|I Don't Want to Be
-Phantom Planet|California
-Kate Bush|Running Up That Hill
-Labrinth|All for Us
-Carole King|Where You Lead
-Paula Cole|I Don't Want to Wait
-Murray Gold|Doctor Who Theme
+Ramin Djawadi|Game of Thrones|Game of Thrones
+The Rembrandts|I'll Be There for You|Friends
+Kyle Dixon|Stranger Things|Stranger Things
+Danny Elfman|The Simpsons Theme|Les Simpson
+Angelo Badalamenti|Twin Peaks Theme|Twin Peaks
+Jace Everett|Bad Things|True Blood
+Alabama 3|Woke Up This Morning|Les Soprano
+Massive Attack|Teardrop|Dr House
+Mark Snow|The X-Files|X-Files
+Nick Cave & The Bad Seeds|Red Right Hand|Peaky Blinders
+Rodrigo Amarante|Tuyo|Narcos
+Manu Pilas|Bella Ciao|La Casa de Papel
+Rolfe Kent|Dexter Main Title|Dexter
+Ramin Djawadi|Westworld|Westworld
+The Cramps|Goo Goo Muck|Mercredi
+They Might Be Giants|Boss of Me|Malcolm
+Lazlo Bane|Superman|Scrubs
+Barenaked Ladies|History of Everything|The Big Bang Theory
+Nerf Herder|Buffy the Vampire Slayer Theme|Buffy contre les vampires
+Love Spit Love|How Soon Is Now?|Charmed
+Remy Zero|Save Me|Smallville
+Gavin DeGraw|I Don't Want to Be|Les Frères Scott
+Phantom Planet|California|Newport Beach
+Kate Bush|Running Up That Hill|Stranger Things
+Labrinth|All for Us|Euphoria
+Carole King|Where You Lead|Gilmore Girls
+Paula Cole|I Don't Want to Wait|Dawson
+Murray Gold|Doctor Who Theme|Doctor Who
 ` },
 { id: 'films', name: 'Films', list: `
-Céline Dion|My Heart Will Go On
-Survivor|Eye of the Tiger
-Ray Parker Jr.|Ghostbusters
-Berlin|Take My Breath Away
-Kenny Loggins|Footloose
-Kenny Loggins|Danger Zone
-Whitney Houston|I Will Always Love You
-Bill Medley|(I've Had) The Time of My Life
-Bee Gees|Stayin' Alive
-Adele|Skyfall
-Lady Gaga|Shallow
-Eminem|Lose Yourself
-Simple Minds|Don't You (Forget About Me)
-Irene Cara|Flashdance... What a Feeling
-Huey Lewis & The News|The Power of Love
-The Righteous Brothers|Unchained Melody
-Roy Orbison|Oh, Pretty Woman
-Dick Dale|Misirlou
-Coolio|Gangsta's Paradise
-Will Smith|Men in Black
-Bryan Adams|(Everything I Do) I Do It for You
-John Williams|Hedwig's Theme
-John Williams|The Imperial March
-John Williams|Jurassic Park
-Klaus Badelt|He's a Pirate
-Hans Zimmer|Time
-Yann Tiersen|Comptine d'un autre été
-Simon & Garfunkel|Mrs. Robinson
-Justin Timberlake|Can't Stop the Feeling!
-Wiz Khalifa|See You Again
-Ryan Gosling|City of Stars
+Céline Dion|My Heart Will Go On|Titanic
+Survivor|Eye of the Tiger|Rocky III
+Ray Parker Jr.|Ghostbusters|SOS Fantômes
+Berlin|Take My Breath Away|Top Gun
+Kenny Loggins|Footloose|Footloose
+Kenny Loggins|Danger Zone|Top Gun
+Whitney Houston|I Will Always Love You|Bodyguard
+Bill Medley|(I've Had) The Time of My Life|Dirty Dancing
+Bee Gees|Stayin' Alive|La Fièvre du samedi soir
+Adele|Skyfall|Skyfall
+Lady Gaga|Shallow|A Star Is Born
+Eminem|Lose Yourself|8 Mile
+Simple Minds|Don't You (Forget About Me)|The Breakfast Club
+Irene Cara|Flashdance... What a Feeling|Flashdance
+Huey Lewis & The News|The Power of Love|Retour vers le futur
+The Righteous Brothers|Unchained Melody|Ghost
+Roy Orbison|Oh, Pretty Woman|Pretty Woman
+Dick Dale|Misirlou|Pulp Fiction
+Coolio|Gangsta's Paradise|Esprits rebelles
+Will Smith|Men in Black|Men in Black
+Bryan Adams|(Everything I Do) I Do It for You|Robin des Bois, prince des voleurs
+John Williams|Hedwig's Theme|Harry Potter
+John Williams|The Imperial March|Star Wars
+John Williams|Jurassic Park|Jurassic Park
+Klaus Badelt|He's a Pirate|Pirates des Caraïbes
+Hans Zimmer|Time|Inception
+Yann Tiersen|Comptine d'un autre été|Le Fabuleux Destin d'Amélie Poulain
+Simon & Garfunkel|Mrs. Robinson|Le Lauréat
+Justin Timberlake|Can't Stop the Feeling!|Les Trolls
+Wiz Khalifa|See You Again|Fast & Furious 7
+Ryan Gosling|City of Stars|La La Land
 ` },
 { id: 'disney', name: 'Disney', hint: 'disney', list: `
-|Libérée, délivrée
-|Hakuna Matata
-|L'histoire de la vie
-|Je voudrais déjà être roi
-|Ce rêve bleu
-|Prince Ali
-|Sous l'océan
-|Partir là-bas
-|Il en faut peu pour être heureux
-|Comme un homme
-|L'air du vent
-|Histoire éternelle
-|Je suis ton ami
-|Le bleu lumière
-|Ne parlons pas de Bruno
-|Soyez prêtes
-|Bibbidi-Bobbidi-Boo
-|Un jour mon prince viendra
-|Être un homme comme vous
-|J'ai un rêve
-|L'amour brille sous les étoiles
-Idina Menzel|Let It Go
-Auliʻi Cravalho|How Far I'll Go
-Randy Newman|You've Got a Friend in Me
-Jessica Darrow|Surface Pressure
+|Libérée, délivrée|La Reine des neiges
+|Hakuna Matata|Le Roi lion
+|L'histoire de la vie|Le Roi lion
+|Je voudrais déjà être roi|Le Roi lion
+|Ce rêve bleu|Aladdin
+|Prince Ali|Aladdin
+|Sous l'océan|La Petite Sirène
+|Partir là-bas|La Petite Sirène
+|Il en faut peu pour être heureux|Le Livre de la jungle
+|Comme un homme|Mulan
+|L'air du vent|Pocahontas
+|Histoire éternelle|La Belle et la Bête
+|Je suis ton ami|Toy Story
+|Le bleu lumière|Vaiana
+|Ne parlons pas de Bruno|Encanto
+|Soyez prêtes|Le Roi lion
+|Bibbidi-Bobbidi-Boo|Cendrillon
+|Un jour mon prince viendra|Blanche-Neige et les Sept Nains
+|Être un homme comme vous|Le Livre de la jungle
+|J'ai un rêve|Raiponce
+|L'amour brille sous les étoiles|Le Roi lion
+Idina Menzel|Let It Go|La Reine des neiges
+Auliʻi Cravalho|How Far I'll Go|Vaiana
+Randy Newman|You've Got a Friend in Me|Toy Story
+Jessica Darrow|Surface Pressure|Encanto
 ` },
 { id: 'jv', name: 'Jeux vidéo', list: `
-Toby Fox|Megalovania
-Jonathan Coulton|Still Alive
-Christopher Tin|Baba Yetu
-Jeremy Soule|Dragonborn
-Mick Gordon|BFG Division
-C418|Sweden
-C418|Wet Hands
-Lena Raine|Pigstep
-Darren Korb|Build That Wall
-Nobuo Uematsu|One-Winged Angel
-Jesper Kyd|Ezio's Family
-Gustavo Santaolalla|The Last of Us
-Yoko Shimomura|Dearly Beloved
-Hikaru Utada|Simple And Clean
-Imagine Dragons|Enemy
-K/DA|POP/STARS
-Gareth Coker|Light of Nibel
-Austin Wintory|Apotheosis
-Crush 40|Live & Learn
-Crush 40|Open Your Heart
+Toby Fox|Megalovania|Undertale
+Jonathan Coulton|Still Alive|Portal
+Christopher Tin|Baba Yetu|Civilization IV
+Jeremy Soule|Dragonborn|Skyrim
+Mick Gordon|BFG Division|Doom
+C418|Sweden|Minecraft
+C418|Wet Hands|Minecraft
+Lena Raine|Pigstep|Minecraft
+Darren Korb|Build That Wall|Bastion
+Nobuo Uematsu|One-Winged Angel|Final Fantasy VII
+Jesper Kyd|Ezio's Family|Assassin's Creed II
+Gustavo Santaolalla|The Last of Us|The Last of Us
+Yoko Shimomura|Dearly Beloved|Kingdom Hearts
+Hikaru Utada|Simple And Clean|Kingdom Hearts
+Imagine Dragons|Enemy|Arcane
+K/DA|POP/STARS|League of Legends
+Gareth Coker|Light of Nibel|Ori and the Blind Forest
+Austin Wintory|Apotheosis|Journey
+Crush 40|Live & Learn|Sonic Adventure 2
+Crush 40|Open Your Heart|Sonic Adventure
 ` },
 ];
