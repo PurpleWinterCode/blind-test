@@ -107,6 +107,8 @@ form.search button{flex:none}
       <div class="opts" id="optCount"></div>
       <h2>Durée de l'extrait</h2>
       <div class="opts" id="optLen"></div>
+      <h2>Affichage de la réponse</h2>
+      <div class="opts" id="optShow"></div>
       <button class="pri" id="go">Lancer la partie</button>
       <p class="muted" id="goHint"></p>
     </div>
@@ -279,7 +281,7 @@ const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', 
 
 /* ---------- État ---------- */
 let lib = load('bt.lib', []);
-let prefs = load('bt.prefs', { count: 10, len: 15, theme: 'dark' });
+let prefs = { count: 10, len: 15, show: 5, theme: 'dark', ...load('bt.prefs', {}) };
 let game = load('bt.game', null);
 const saveLib = () => { save('bt.lib', lib); $('libCount').textContent = lib.length + ' morceau' + (lib.length > 1 ? 'x' : ''); };
 const savePrefs = () => save('bt.prefs', prefs);
@@ -449,7 +451,7 @@ $('tcDel').addEventListener('click', async () => {
 });
 
 /* ---------- Partie ---------- */
-const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30];
+const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30], SHOWS = [3, 5, 8, 10];
 function renderSetup() {
   const inGame = game && game.i < game.queue.length;
   $('setup').style.display = inGame || game?.done ? 'none' : '';
@@ -457,16 +459,42 @@ function renderSetup() {
   $('end').classList.toggle('on', !!game?.done);
   $('optCount').innerHTML = COUNTS.map(c => `<button data-c="${c}" class="${prefs.count === c ? 'on' : ''}">${c || 'Tous'}</button>`).join('');
   $('optLen').innerHTML = LENS.map(l => `<button data-l="${l}" class="${prefs.len === l ? 'on' : ''}">${l} s</button>`).join('');
+  $('optShow').innerHTML = SHOWS.map(v => `<button data-w="${v}" class="${prefs.show === v ? 'on' : ''}">${v} s</button>`).join('');
   $('go').disabled = !lib.length;
   $('goHint').textContent = lib.length ? `${lib.length} morceaux dans la bibliothèque, tirés au hasard.` : 'Ajoute d\'abord des musiques dans « Ajouter ».';
 }
 $('optCount').addEventListener('click', e => { const c = e.target.closest('button')?.dataset.c; if (c != null) { prefs.count = +c; savePrefs(); renderSetup(); } });
+$('optShow').addEventListener('click', e => { const w = e.target.closest('button')?.dataset.w; if (w) { prefs.show = +w; savePrefs(); renderSetup(); } });
 $('optLen').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (l) { prefs.len = +l; savePrefs(); renderSetup(); } });
 
 // Deux lecteurs réutilisés : celui en cours et le suivant, préparé à l'avance.
 let cur = new Audio(), nxt = new Audio();
-[cur, nxt].forEach(a => { a.preload = 'auto'; a.addEventListener('timeupdate', () => a === cur && tick()); a.addEventListener('ended', () => a === cur && tick(true)); a.addEventListener('play', () => a === cur && ui()); a.addEventListener('pause', () => a === cur && ui()); });
+[cur, nxt].forEach(a => { a.preload = 'auto'; a.addEventListener('timeupdate', () => a === cur && tick()); a.addEventListener('ended', () => a === cur && tick(true)); a.addEventListener('play', () => a === cur && ui()); a.addEventListener('pause', () => { if (a !== cur) return; if (answer && !a.ended) holdAnswer(); ui(); }); });
 let gen = 0, wake = null;
+
+/* Réponse automatique : à la fin du chrono, on révèle, on attend quelques secondes, puis morceau suivant. */
+let answer = null; // { left, timer }
+function stopCountdown() { if (answer?.timer) clearInterval(answer.timer); if (answer) answer.timer = null; }
+function clearAnswer() { stopCountdown(); answer = null; }
+function showLeft() {
+  const last = game.i + 1 >= game.queue.length;
+  $('time').textContent = (last ? 'Fin de la partie dans ' : 'Morceau suivant dans ') + answer.left + ' s';
+}
+function runCountdown() {
+  stopCountdown(); showLeft();
+  answer.timer = setInterval(() => {
+    answer.left--;
+    if (answer.left <= 0) { clearAnswer(); goTo(game.i + 1); } else showLeft();
+  }, 1000);
+}
+function timeUp() {
+  if (answer) return;
+  answer = { left: prefs.show || 5, timer: null };
+  game.revealed = true; saveGame(); renderPlay(); media();
+  $('ring').style.strokeDashoffset = 0;
+  runCountdown();
+}
+function holdAnswer() { stopCountdown(); $('time').textContent = 'En pause : Lecture pour continuer, ou Suivant'; }
 
 const curTrack = () => game && byId(game.queue[game.i]);
 const endAt = () => (curTrack()?.start || 0) + game.len;
@@ -492,7 +520,7 @@ function seekPlay(a, t) {
 }
 async function goTo(i) {
   const g = ++gen;
-  cur.pause(); game.i = i; game.revealed = false; saveGame();
+  clearAnswer(); cur.pause(); game.i = i; game.revealed = false; saveGame();
   if (i >= game.queue.length) return finish();
   const t = curTrack();
   if (!t) return goTo(i + 1);
@@ -512,11 +540,11 @@ async function goTo(i) {
 }
 function tick(ended) {
   if (!game || game.done) return;
-  const t = curTrack(); if (!t) return;
+  const t = curTrack(); if (!t || answer) return;
   const st = t.start || 0, el = Math.min(game.len, Math.max(0, cur.currentTime - st));
   $('ring').style.strokeDashoffset = 282.74 * (1 - el / game.len);
   $('time').textContent = fmt(el) + ' / ' + fmt(game.len);
-  if ((ended || cur.currentTime >= endAt()) && !cur.paused) cur.pause();
+  if (ended || cur.currentTime >= endAt()) timeUp();
 }
 function ui() {
   const ready = cur.dataset.id === String(game?.queue[game.i]);
@@ -527,6 +555,7 @@ function renderPlay() {
   $('setup').style.display = 'none'; $('end').classList.remove('on'); $('play').classList.add('on');
   $('num').textContent = `Morceau ${game.i + 1} / ${n}`;
   $('ring').style.strokeDashoffset = 282.74;
+  if (answer) $('ring').style.strokeDashoffset = 0;
   if (game.revealed) {
     $('disc').innerHTML = `<img src="${esc(t.cover)}" alt="">`;
     $('info').innerHTML = `<div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>`;
@@ -567,19 +596,21 @@ $('go').addEventListener('click', startGame);
 $('pp').addEventListener('click', () => {
   if (cur.dataset.id !== String(game.queue[game.i])) return goTo(game.i);
   if (!cur.paused) return cur.pause();
+  if (answer) { if (!cur.ended) cur.play().catch(() => {}); runCountdown(); wakeOn(); return; }
   const st = curTrack().start || 0;
   if (cur.currentTime >= endAt() || cur.currentTime < st) seekPlay(cur, st); else cur.play().catch(() => toast('Lecture impossible'));
   wakeOn();
 });
 $('replay').addEventListener('click', () => {
   if (cur.dataset.id !== String(game.queue[game.i])) return goTo(game.i);
+  clearAnswer();
   seekPlay(cur, curTrack().start || 0); wakeOn();
 });
 $('reveal').addEventListener('click', () => { game.revealed = true; saveGame(); renderPlay(); media(); });
 $('next').addEventListener('click', () => goTo(game.i + 1));
 $('quit').addEventListener('click', async () => {
   if (!(await ask('Arrêter la partie ?', 'La progression de cette partie sera perdue.', 'Arrêter'))) return;
-  gen++; cur.pause(); nxt.pause(); wakeOff(); game = null; saveGame(); renderSetup();
+  gen++; clearAnswer(); cur.pause(); nxt.pause(); wakeOff(); game = null; saveGame(); renderSetup();
 });
 $('again').addEventListener('click', () => { game = null; saveGame(); renderSetup(); });
 
