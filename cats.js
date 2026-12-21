@@ -1286,4 +1286,247 @@ Mick Gordon|Cultist Base|Doom Eternal
 Toby Fox|Bonetrousle|Undertale
 Toby Fox|Death by Glamour|Undertale
 ` },
+{ id: 'rock', name: 'Rock', list: `
+Queen|Bohemian Rhapsody
+Queen|We Will Rock You
+Queen|Don't Stop Me Now
+Led Zeppelin|Stairway to Heaven
+Led Zeppelin|Whole Lotta Love
+Led Zeppelin|Immigrant Song
+The Rolling Stones|(I Can't Get No) Satisfaction
+The Rolling Stones|Paint It Black
+The Rolling Stones|Sympathy for the Devil
+The Beatles|Come Together
+The Beatles|Hey Jude
+Deep Purple|Smoke on the Water
+Deep Purple|Highway Star
+AC/DC|Highway to Hell
+AC/DC|Thunderstruck
+AC/DC|T.N.T.
+Pink Floyd|Another Brick in the Wall, Pt. 2
+Pink Floyd|Wish You Were Here
+Pink Floyd|Comfortably Numb
+The Doors|Light My Fire
+The Doors|Riders on the Storm
+Jimi Hendrix|Purple Haze
+Jimi Hendrix|All Along the Watchtower
+Creedence Clearwater Revival|Fortunate Son
+Creedence Clearwater Revival|Have You Ever Seen the Rain
+Lynyrd Skynyrd|Sweet Home Alabama
+Lynyrd Skynyrd|Free Bird
+Eagles|Hotel California
+Fleetwood Mac|Go Your Own Way
+Fleetwood Mac|The Chain
+Kiss|I Was Made for Lovin' You
+Kiss|Rock and Roll All Nite
+Aerosmith|Dream On
+Aerosmith|Walk This Way
+Boston|More Than a Feeling
+The Who|My Generation
+The Kinks|You Really Got Me
+The Clash|Should I Stay or Should I Go
+The Clash|London Calling
+Ramones|Blitzkrieg Bop
+Sex Pistols|Anarchy in the U.K.
+The Police|Roxanne
+U2|Beautiful Day
+Bruce Springsteen|Born in the U.S.A.
+Bruce Springsteen|Born to Run
+Bryan Adams|Summer of '69
+Bon Jovi|It's My Life
+Guns N' Roses|Paradise City
+Nirvana|Lithium
+Pearl Jam|Alive
+Pearl Jam|Even Flow
+Soundgarden|Black Hole Sun
+Foo Fighters|Everlong
+Foo Fighters|The Pretender
+Foo Fighters|Best of You
+Red Hot Chili Peppers|Otherside
+Red Hot Chili Peppers|Scar Tissue
+Green Day|American Idiot
+Green Day|Holiday
+The Offspring|Pretty Fly (for a White Guy)
+The Offspring|Self Esteem
+blink-182|All the Small Things
+blink-182|What's My Age Again?
+Sum 41|In Too Deep
+Sum 41|Fat Lip
+Weezer|Buddy Holly
+Smash Mouth|All Star
+The Smashing Pumpkins|Bullet with Butterfly Wings
+The Smashing Pumpkins|1979
+Muse|Uprising
+Muse|Hysteria
+Muse|Knights of Cydonia
+Radiohead|Karma Police
+Placebo|Every You Every Me
+Placebo|The Bitter End
+The Strokes|Last Nite
+Arctic Monkeys|R U Mine?
+Arctic Monkeys|505
+Kasabian|Fire
+The Black Keys|Lonely Boy
+Queens of the Stone Age|No One Knows
+Rage Against the Machine|Killing in the Name
+Three Days Grace|Animal I Have Become
+Nickelback|How You Remind Me
+Thirty Seconds to Mars|The Kill
+Paramore|Misery Business
+My Chemical Romance|Welcome to the Black Parade
+My Chemical Romance|Helena
+Fall Out Boy|Sugar, We're Goin Down
+Royal Blood|Figure It Out
+Greta Van Fleet|Highway Tune
+Måneskin|Zitti e buoni
+Måneskin|Beggin'
+Dire Straits|Sultans of Swing
+ZZ Top|La Grange
+Status Quo|Rockin' All Over the World
+Toto|Hold the Line
+Thin Lizzy|The Boys Are Back in Town
+Steppenwolf|Born to Be Wild
+The Animals|The House of the Rising Sun
+Chuck Berry|Johnny B. Goode
+Elvis Presley|Jailhouse Rock
+Bill Haley & His Comets|Rock Around the Clock
+Billy Idol|Rebel Yell
+Blondie|Call Me
+Kings of Leon|Use Somebody
+Jet|Are You Gonna Be My Girl
+The Hives|Hate to Say I Told You So
+Wolfmother|Woman
+Noir Désir|Tostaky
+Noir Désir|L'homme pressé
+Trust|Antisocial
+Les Wampas|Manu Chao
+Shaka Ponk|My Name Is Stain
+Skip the Use|Ghost
+BB Brunes|Dis-moi
+Dionysos|Song for Jedi
+Les Négresses Vertes|Voilà l'été
+Mano Negra|Mala Vida
+` },
+{ id: 'metal', name: 'Métal', list: `
+Metallica|Master of Puppets
+Metallica|Nothing Else Matters
+Metallica|One
+Metallica|Seek & Destroy
+Metallica|Enter Sandman
+Iron Maiden|The Trooper
+Iron Maiden|Fear of the Dark
+Iron Maiden|Run to the Hills
+Iron Maiden|Hallowed Be Thy Name
+Iron Maiden|Aces High
+Black Sabbath|Paranoid
+Black Sabbath|Iron Man
+Black Sabbath|War Pigs
+Ozzy Osbourne|Crazy Train
+Ozzy Osbourne|Mr. Crowley
+Judas Priest|Breaking the Law
+Judas Priest|Painkiller
+Motörhead|Ace of Spades
+Dio|Holy Diver
+Megadeth|Symphony of Destruction
+Megadeth|Holy Wars... The Punishment Due
+Slayer|Raining Blood
+Slayer|Angel of Death
+Anthrax|Madhouse
+Pantera|Walk
+Pantera|Cowboys from Hell
+Sepultura|Roots Bloody Roots
+System of a Down|Toxicity
+System of a Down|B.Y.O.B.
+System of a Down|Aerials
+Slipknot|Duality
+Slipknot|Psychosocial
+Slipknot|Wait and Bleed
+Slipknot|Before I Forget
+Korn|Freak on a Leash
+Korn|Falling Away from Me
+Limp Bizkit|Break Stuff
+Limp Bizkit|Rollin'
+Disturbed|Down with the Sickness
+Disturbed|The Sound of Silence
+Rammstein|Du hast
+Rammstein|Sonne
+Rammstein|Engel
+Rammstein|Ich will
+Rammstein|Deutschland
+Avenged Sevenfold|Hail to the King
+Avenged Sevenfold|Bat Country
+Avenged Sevenfold|Nightmare
+Trivium|In Waves
+Bullet for My Valentine|Tears Don't Fall
+Killswitch Engage|My Last Serenade
+Lamb of God|Redneck
+Mastodon|Blood and Thunder
+Gojira|Stranded
+Gojira|Silvera
+Gojira|L'Enfant sauvage
+Gojira|Mea Culpa (Ah! Ça ira!)
+Ghost|Square Hammer
+Ghost|Mary on a Cross
+Ghost|Dance Macabre
+Nightwish|Nemo
+Nightwish|Ghost Love Score
+Nightwish|Wish I Had an Angel
+Within Temptation|Ice Queen
+Within Temptation|Stand My Ground
+Epica|Unleashed
+Blind Guardian|The Bard's Song (In the Forest)
+Blind Guardian|Valhalla
+Helloween|I Want Out
+Helloween|Eagle Fly Free
+DragonForce|Through the Fire and Flames
+HammerFall|Hearts on Fire
+Stratovarius|Hunting High and Low
+Rhapsody of Fire|Emerald Sword
+Manowar|Warriors of the World United
+Amon Amarth|Twilight of the Thunder God
+Amon Amarth|Guardians of Asgaard
+Arch Enemy|Nemesis
+Arch Enemy|War Eternal
+In Flames|Only for the Weak
+Dream Theater|Pull Me Under
+Tool|Schism
+Deftones|Change (In the House of Flies)
+Deftones|My Own Summer (Shove It)
+Five Finger Death Punch|Wrong Side of Heaven
+Bring Me the Horizon|Throne
+Bring Me the Horizon|Can You Feel My Heart
+Architects|Doomsday
+Parkway Drive|Wild Eyes
+Spiritbox|Holy Roller
+BABYMETAL|Gimme Chocolate!!
+Electric Callboy|Hypa Hypa
+Electric Callboy|We Got the Moves
+Volbeat|Still Counting
+Alice Cooper|Poison
+Alice Cooper|School's Out
+Scorpions|Rock You Like a Hurricane
+Twisted Sister|We're Not Gonna Take It
+Mötley Crüe|Kickstart My Heart
+Mötley Crüe|Dr. Feelgood
+Skid Row|Youth Gone Wild
+Rob Zombie|Dragula
+Marilyn Manson|The Beautiful People
+White Zombie|More Human than Human
+Machine Head|Davidian
+Dimmu Borgir|Progenies of the Great Apocalypse
+Korpiklaani|Vodka
+Ensiferum|Lai Lai Hei
+Turisas|Battle Metal
+Alestorm|Drink
+Alestorm|Keelhauled
+Finntroll|Trollhammaren
+Lordi|Hard Rock Hallelujah
+Beast in Black|Blind and Frozen
+Amaranthe|Drop Dead Cynical
+Lacuna Coil|Our Truth
+Mass Hysteria|Furia
+Ultra Vomit|Kammthaar
+Wardruna|Helvegen
+Heilung|Krigsgaldr
+` },
 ];

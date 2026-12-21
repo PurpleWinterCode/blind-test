@@ -352,6 +352,11 @@ const byId = id => lib.find(t => t.id === id);
 const CATS = window.BT_CATS || [];
 let myCats = load('bt.mycats', []);
 const saveMy = () => save('bt.mycats', myCats);
+// Catégories proposées d'office, modifiables et supprimables comme les autres.
+const SEEDS = [{ id: 'u-ami1', name: 'Sélection d\'un ami', list: '@Gloryhammer\n@Powerwolf\n@Eluveitie\n@Sabaton\n@Elarion' }];
+{ const done = load('bt.seeds', []); const add = SEEDS.filter(x => !done.includes(x.id) && !myCats.some(c => c.id === x.id));
+  if (add.length) { myCats.push(...add.map(x => ({ ...x }))); saveMy(); }
+  save('bt.seeds', [...new Set([...done, ...SEEDS.map(x => x.id)])]); }
 const allCats = () => [...CATS, ...myCats];
 const catName = id => allCats().find(c => c.id === id)?.name || id;
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -540,7 +545,8 @@ async function importCat(id) {
     try {
       if (e.k === 'artist') {
         const r = await dz('/search/artist', { q: e.name, limit: 5 });
-        const a = (r.data || []).find(x => N(x.name) === N(e.name)) || (r.data || [])[0];
+        // nom exact obligatoire (évite de prendre un autre artiste), le plus suivi en cas d'homonymes
+        const a = (r.data || []).filter(x => N(x.name) === N(e.name)).sort((x, y) => (y.nb_fan || 0) - (x.nb_fan || 0))[0];
         if (!a) { missed.push(e.name); }
         else {
           await wait(150);
