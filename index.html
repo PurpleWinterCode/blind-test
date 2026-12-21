@@ -407,7 +407,7 @@ async function runSearch(q) {
     } else {
       data = await dz('/search', { q, limit: 40 });
     }
-    results = (data.data || []).filter(t => t.preview && t.readable !== false).map(toTrack);
+    results = (data.data || []).filter(t => t.preview && t.readable !== false && !isRemix(t)).map(toTrack);
     renderResults();
   } catch (e) {
     $('results').innerHTML = `<div class="empty">${e.message === 'offline' ? 'Pas de connexion.' : 'La recherche n\'a pas abouti. Réessaie.'}</div>`;
@@ -416,7 +416,7 @@ async function runSearch(q) {
 $('searchForm').addEventListener('submit', e => { e.preventDefault(); $('q').blur(); runSearch($('q').value); });
 $('chart').addEventListener('click', async () => {
   $('results').innerHTML = '<div class="empty">Chargement…</div>';
-  try { const d = await dz('/chart/0/tracks', { limit: 100 }); results = (d.data || []).filter(t => t.preview).map(toTrack); renderResults(); }
+  try { const d = await dz('/chart/0/tracks', { limit: 100 }); results = (d.data || []).filter(t => t.preview && !isRemix(t)).map(toTrack); renderResults(); }
   catch { $('results').innerHTML = '<div class="empty">Chargement impossible.</div>'; }
 });
 $('addAll').addEventListener('click', () => {
@@ -432,13 +432,16 @@ $('results').addEventListener('click', e => {
 });
 
 /* ---------- Catégories prêtes ---------- */
+const REMIX = /\b(remix|remixes|remixed|rmx|mix|mashup|mash up|bootleg|rework|re edit|sped up|speed up|slowed|nightcore|reverb|8d)\b/;
+const isRemix = t => REMIX.test(N((t.title || '') + ' ' + (typeof t.album === 'string' ? t.album : t.album?.title || '')));
 const BAD = /karaoke|instrumental version|originally performed|in the style of|tribute|made famous|cover version|8 ?bit|lullaby|berceuse/;
 function pick(list, title, artist) {
   const nt = N(title), na = N(artist);
-  const ok = (list || []).filter(t => t.preview && t.readable !== false && !BAD.test(N(t.title + ' ' + t.artist?.name + ' ' + t.album?.title)));
+  const ok = (list || []).filter(t => t.preview && t.readable !== false && !isRemix(t) && !BAD.test(N(t.title + ' ' + t.artist?.name + ' ' + t.album?.title)));
   const titleOk = t => { const a = N(t.title), b = N(t.title_short); return a === nt || b === nt || a.startsWith(nt) || (b.length > 3 && nt.startsWith(b)); };
   const artOk = t => { const x = N(t.artist?.name); return !na || x.includes(na) || na.includes(x); };
-  return ok.find(t => titleOk(t) && artOk(t)) || null;
+  const exact = t => N(t.title) === nt || N(t.title_short) === nt;
+  return ok.find(t => exact(t) && artOk(t)) || ok.find(t => titleOk(t) && artOk(t)) || null;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let importing = null;
@@ -475,6 +478,12 @@ async function importCat(id) {
   }
   saveLib(); importing = null; renderCats();
   toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
+}
+function dropRemixes() {
+  const before = lib.length;
+  lib = lib.filter(t => !((t.cats || []).length && isRemix(t)));
+  const n = before - lib.length;
+  if (n) { saveLib(); setTimeout(() => toast(`${n} remix retirés : touche la catégorie dans Ajouter pour récupérer les versions originales`), 800); }
 }
 function backfillWorks() {
   let n = 0;
@@ -760,7 +769,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = 
 $('install').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').style.display = 'none'; });
 
 /* ---------- Démarrage ---------- */
-applyTheme(); backfillWorks(); saveLib(); net(); renderSetup();
+applyTheme(); dropRemixes(); backfillWorks(); saveLib(); net(); renderSetup();
 if (game && !game.done && game.i < game.queue.length) {
   ask('Reprendre la partie ?', `Tu étais au morceau ${game.i + 1} sur ${game.queue.length}.`, 'Reprendre', 'Nouvelle partie').then(ok => {
     if (ok) { renderPlay(); $('time').textContent = 'Appuie sur Lecture'; }
