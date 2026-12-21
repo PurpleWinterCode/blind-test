@@ -138,6 +138,7 @@ form.search button{flex:none}
         <button class="ghost" id="quit">Arrêter</button>
         <button id="next">Suivant ›</button>
       </div>
+      <button id="full" class="ghost" style="width:100%;max-width:420px;display:none">♪ Écouter en entier</button>
     </div>
   </div>
 
@@ -240,6 +241,25 @@ input[type=range]{width:100%;height:48px;accent-color:var(--acc)}
     <div class="muted" id="tcNow" style="margin-top:8px">Lecture : —</div>
     <div class="pair"><button id="tcTest" class="pri">▶ Tester</button><button id="tcHere">Utiliser le temps actuel</button></div>
     <div class="pair"><button id="tcDel" class="ghost" style="color:var(--acc)">Retirer le morceau</button><button id="tcClose">Fermer</button></div>
+  </div>
+</div>
+
+<!-- ====== ÉCOUTE COMPLÈTE ====== -->
+<style>
+.links{display:grid;gap:8px;margin-top:12px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--surf2);color:var(--ink);font-weight:600;text-decoration:none}
+.links a.pri{background:var(--acc);color:#fff}
+</style>
+<div class="sheetBg" id="fullBg">
+  <div class="sheet" role="dialog" aria-label="Écouter en entier">
+    <div class="grab"></div>
+    <h2 id="fullT"></h2>
+    <p class="muted">La partie est en pause. Reviens ici et appuie sur Lecture pour continuer.</p>
+    <div class="links">
+      <a id="fullDz" class="pri" target="_blank" rel="noopener">Écouter sur Deezer</a>
+      <a id="fullYt" target="_blank" rel="noopener">Chercher sur YouTube</a>
+      <button id="fullClose" class="ghost">Fermer</button>
+    </div>
   </div>
 </div>
 
@@ -661,6 +681,7 @@ function renderPlay() {
     $('info').innerHTML = `<div class="muted">${t.work ? 'Quelle œuvre ? Quel titre ?' : 'Qui chante ? Quel titre ?'}</div>`;
   }
   $('reveal').disabled = game.revealed;
+  $('full').style.display = game.revealed ? '' : 'none';
   $('next').textContent = game.i + 1 >= n ? 'Terminer ›' : 'Suivant ›';
   ui();
 }
@@ -705,6 +726,17 @@ $('replay').addEventListener('click', () => {
 });
 $('reveal').addEventListener('click', () => { game.revealed = true; saveGame(); renderPlay(); media(); });
 $('next').addEventListener('click', () => goTo(game.i + 1));
+$('full').addEventListener('click', () => {
+  const t = curTrack(); if (!t) return;
+  cur.pause();
+  if (!answer) $('time').textContent = 'En pause : Lecture pour continuer';
+  $('fullT').textContent = t.title + ' — ' + t.artist;
+  $('fullDz').href = 'https://www.deezer.com/track/' + encodeURIComponent(t.id);
+  $('fullYt').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t.artist + ' ' + t.title);
+  $('fullBg').classList.add('on');
+});
+$('fullClose').addEventListener('click', () => $('fullBg').classList.remove('on'));
+$('fullBg').addEventListener('click', e => { if (e.target === $('fullBg') || e.target.closest('a')) $('fullBg').classList.remove('on'); });
 $('quit').addEventListener('click', async () => {
   if (!(await ask('Arrêter la partie ?', 'La progression de cette partie sera perdue.', 'Arrêter'))) return;
   gen++; clearAnswer(); cur.pause(); nxt.pause(); wakeOff(); game = null; saveGame(); renderSetup();
