@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blind Test</title>
+<meta name="theme-color" content="#14121c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blind Test">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#14121c;--surf:#201d2b;--surf2:#2b2739;--ink:#f3f0f7;--mute:#a29db0;--acc:#ff4f7b;--acc2:#ffd166;--ok:#4fd1a5;--line:#353046;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--nav:64px}
+[data-theme=light]{--bg:#f6f4f9;--surf:#fff;--surf2:#ece8f2;--ink:#1b1823;--mute:#6b6578;--line:#ddd7e6;--acc:#e0285a;--acc2:#b7791f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--surf2);border-radius:14px;min-height:48px;min-width:48px;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc);color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button:disabled{opacity:.45}
+input[type=text],input[type=search],select{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf);padding:0 14px;font-size:16px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:0 0 8px}
+.muted{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Structure */
+#top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(var(--st) + 12px) calc(var(--sr) + 16px) 10px calc(var(--sl) + 16px);display:flex;align-items:center;justify-content:space-between;gap:8px}
+#off{display:none;margin:0 16px 8px;padding:10px 14px;border-radius:12px;background:var(--acc2);color:#1b1823;font-size:14px;font-weight:600}
+body.offline #off{display:block}
+main{padding:0 calc(var(--sr) + 16px) calc(var(--nav) + var(--sb) + 24px) calc(var(--sl) + 16px)}
+.view{display:none}.view.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surf);border-top:1px solid var(--line);padding:6px calc(var(--sr) + 6px) calc(var(--sb) + 6px) calc(var(--sl) + 6px)}
+nav button{background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);min-height:52px;padding:0}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--acc)}
+
+/* Listes */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surf);border-radius:16px;padding:8px}
+.row img,.row .ph{width:52px;height:52px;border-radius:10px;flex:none;background:var(--surf2);object-fit:cover}
+.row .txt{flex:1;overflow:hidden}
+.row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .a{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tag{display:inline-block;font-size:12px;color:var(--acc2);font-weight:600}
+.row button{flex:none;padding:0;width:48px}
+.row button.added{background:var(--ok);color:#10261e}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tools button{flex:1 1 auto}
+form.search{display:flex;gap:8px}
+form.search button{flex:none}
+.empty{padding:32px 8px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="title">Partie</h1><span class="muted" id="libCount"></span></header>
+<div id="off">Hors connexion : la bibliothèque reste disponible, mais la lecture et la recherche demandent Internet.</div>
+
+<main>
+<!-- ====== PARTIE ====== -->
+<style>
+#setup .card{background:var(--surf);border-radius:20px;padding:16px;margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.opts button{padding:0}
+.opts button.on{background:var(--acc);color:#fff}
+#go{width:100%;min-height:60px;font-size:18px}
+#play{display:none;text-align:center}
+#play.on{display:block}
+.stage{display:grid;gap:18px;justify-items:center;padding-top:8px}
+.disc{position:relative;width:min(68vw,300px);aspect-ratio:1}
+.disc svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.disc circle{fill:none;stroke-width:8}
+.disc .bg{stroke:var(--surf2)}.disc .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.disc .in{position:absolute;inset:14px;border-radius:50%;background:var(--surf);display:grid;place-items:center;overflow:hidden}
+.disc .in img{width:100%;height:100%;object-fit:cover}
+.disc .q{font-size:96px;font-weight:800;color:var(--acc)}
+#num{font-weight:700;color:var(--mute)}
+#info{min-height:64px}
+#info .t{font-size:22px;font-weight:800}
+#info .a{color:var(--mute)}
+#time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.ctrl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;width:100%;max-width:420px}
+.ctrl button{min-height:64px}
+#pp{font-size:18px}
+.ctrl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.ctrl2 button{min-height:56px}
+#end{display:none}
+#end.on{display:block}
+@media (orientation:landscape) and (max-height:520px){
+  :root{--nav:52px}
+  nav button{min-height:44px;flex-direction:row;gap:6px}
+  .stage{grid-template-columns:auto 1fr;align-items:center;text-align:left;justify-items:start}
+  .disc{width:min(42vh,220px);grid-row:span 4}
+  .ctrl,.ctrl2{max-width:none}
+}
+</style>
+<section class="view on" id="v-game">
+  <div id="setup">
+    <div class="card">
+      <h2>Nombre de morceaux</h2>
+      <div class="opts" id="optCount"></div>
+      <h2>Durée de l'extrait</h2>
+      <div class="opts" id="optLen"></div>
+      <button class="pri" id="go">Lancer la partie</button>
+      <p class="muted" id="goHint"></p>
+    </div>
+  </div>
+
+  <div id="play">
+    <div class="stage">
+      <div class="disc">
+        <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="ring" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="282.74"/></svg>
+        <div class="in" id="disc"><span class="q">?</span></div>
+      </div>
+      <div id="num"></div>
+      <div id="info"><div class="muted">Qui chante ? Quel titre ?</div></div>
+      <div id="time"></div>
+      <div class="ctrl">
+        <button id="replay" aria-label="Réécouter">↺ Rejouer</button>
+        <button class="pri" id="pp">▶ Lecture</button>
+        <button id="reveal">Révéler</button>
+      </div>
+      <div class="ctrl2">
+        <button class="ghost" id="quit">Arrêter</button>
+        <button id="next">Suivant ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="end">
+    <h2>Partie terminée</h2>
+    <div class="list" id="recap"></div>
+    <div class="tools"><button class="pri" id="again">Nouvelle partie</button></div>
+  </div>
+</section>
+
+<!-- ====== BIBLIOTHÈQUE ====== -->
+<section class="view" id="v-lib">
+  <input type="search" id="libFilter" placeholder="Filtrer par titre ou artiste" autocomplete="off">
+  <div class="list" id="libList"></div>
+  <div id="libMore" style="height:1px"></div>
+</section>
+
+<!-- ====== AJOUTER ====== -->
+<section class="view" id="v-add">
+  <form class="search" id="searchForm">
+    <input type="search" id="q" placeholder="Titre, artiste, ou lien Deezer" autocomplete="off" enterkeyhint="search">
+    <button class="pri" aria-label="Rechercher">🔍</button>
+  </form>
+  <div class="tools">
+    <button id="chart">Top Deezer</button>
+    <button id="addAll" disabled>Tout ajouter</button>
+  </div>
+  <p class="muted">Tu peux coller un lien de playlist, d'album ou de titre Deezer (lien complet deezer.com).</p>
+  <div class="list" id="results"></div>
+</section>
+
+<!-- ====== RÉGLAGES ====== -->
+<style>
+.set{background:var(--surf);border-radius:16px;padding:16px;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg button.on{background:var(--acc);color:#fff}
+.danger{background:transparent;border:1px solid var(--acc);color:var(--acc);width:100%;margin-top:8px}
+</style>
+<section class="view" id="v-set">
+  <div class="set"><h2>Thème</h2><div class="seg" id="themeSeg"><button data-t="dark">Sombre</button><button data-t="light">Clair</button></div></div>
+  <div class="set"><h2>Installer l'application</h2>
+    <p class="muted">Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil ».<br>iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil ».</p>
+    <button id="install" style="display:none" class="pri">Installer</button>
+  </div>
+  <div class="set"><h2>Données</h2>
+    <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
+    <button class="danger" id="wipe">Vider la bibliothèque</button>
+  </div>
+  <p class="muted">Extraits et données fournis par Deezer.</p>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-v="game" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Partie</button>
+  <button data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Bibliothèque</button>
+  <button data-v="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Ajouter</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
+</nav>
+
+<!-- ====== FEUILLE TIMECODE ====== -->
+<style>
+.sheetBg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
+.sheetBg.on{display:flex}
+.sheet{width:100%;max-height:92vh;overflow:auto;background:var(--surf);border-radius:24px 24px 0 0;padding:16px calc(var(--sr) + 16px) calc(var(--sb) + 16px) calc(var(--sl) + 16px)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet .head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sheet .head img{width:64px;height:64px;border-radius:12px}
+.big{font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0}
+input[type=range]{width:100%;height:48px;accent-color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.steps button{padding:0;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mmss{display:flex;gap:8px;margin-top:8px}
+.mmss input{text-align:center}
+.mmss button{flex:none}
+#dlgBg .sheet{text-align:center}
+</style>
+<div class="sheetBg" id="tcBg">
+  <div class="sheet" role="dialog" aria-label="Début de l'extrait">
+    <div class="grab"></div>
+    <div class="head"><img id="tcImg" alt=""><div class="txt"><div class="t" id="tcT" style="font-weight:700"></div><div class="muted" id="tcA"></div></div></div>
+    <div class="muted">Début de l'extrait (l'extrait Deezer dure 30 s)</div>
+    <div class="big" id="tcVal">0:00</div>
+    <input type="range" id="tcRange" min="0" max="25" step="0.5" value="0" aria-label="Début de l'extrait">
+    <div class="steps" id="tcSteps"></div>
+    <div class="mmss"><input type="text" id="tcInput" inputmode="numeric" placeholder="m:ss" aria-label="Temps au format m:ss"><button id="tcApply">OK</button></div>
+    <div class="muted" id="tcNow" style="margin-top:8px">Lecture : —</div>
+    <div class="pair"><button id="tcTest" class="pri">▶ Tester</button><button id="tcHere">Utiliser le temps actuel</button></div>
+    <div class="pair"><button id="tcDel" class="ghost" style="color:var(--acc)">Retirer le morceau</button><button id="tcClose">Fermer</button></div>
+  </div>
+</div>
+
+<!-- ====== BOÎTE DE DIALOGUE ====== -->
+<div class="sheetBg" id="dlgBg">
+  <div class="sheet" role="dialog">
+    <div class="grab"></div>
+    <h2 id="dlgT"></h2><p class="muted" id="dlgM"></p>
+    <div class="pair"><button id="dlgNo" class="ghost"></button><button id="dlgYes" class="pri"></button></div>
+  </div>
+</div>
+
+<!-- ====== TOAST ====== -->
+<style>
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 16px);transform:translate(-50%,20px);opacity:0;z-index:30;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:.2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="toast"></div>
+
+<script>
+{
+/* ---------- Outils ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, s || 0); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + String(Math.floor(r)).padStart(2, '0') + (r % 1 ? ',5' : ''); };
+const parseT = v => { const m = String(v).trim().replace(',', '.').match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/); return m ? (+(m[1] || 0)) * 60 + (+m[2]) : null; };
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let toastT;
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function ask(title, msg, yes, no = 'Annuler') {
+  return new Promise(res => {
+    $('dlgT').textContent = title; $('dlgM').textContent = msg; $('dlgYes').textContent = yes; $('dlgNo').textContent = no;
+    $('dlgBg').classList.add('on');
+    const done = v => { $('dlgBg').classList.remove('on'); $('dlgYes').onclick = $('dlgNo').onclick = null; res(v); };
+    $('dlgYes').onclick = () => done(true); $('dlgNo').onclick = () => done(false);
+  });
+}
+
+/* ---------- API Deezer (JSONP, pas de clé) ---------- */
+let dzN = 0;
+function dz(path, params = {}) {
+  return new Promise((resolve, reject) => {
+    if (!navigator.onLine) return reject(new Error('offline'));
+    const cb = '__dz' + (++dzN), s = document.createElement('script');
+    let over = false;
+    const done = (err, data) => { if (over) return; over = true; clearTimeout(timer); window[cb] = () => {}; s.remove(); err ? reject(err) : resolve(data); };
+    const timer = setTimeout(() => done(new Error('timeout')), 12000);
+    window[cb] = d => d && d.error ? done(new Error(d.error.message || 'Deezer')) : done(null, d);
+    s.onerror = () => done(new Error('network'));
+    s.src = 'https://api.deezer.com' + path + '?' + new URLSearchParams({ ...params, output: 'jsonp', callback: cb });
+    document.head.appendChild(s);
+  });
+}
+const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', cover: t.album?.cover_medium || '', start: 0 });
+
+/* ---------- État ---------- */
+let lib = load('bt.lib', []);
+let prefs = load('bt.prefs', { count: 10, len: 15, theme: 'dark' });
+let game = load('bt.game', null);
+const saveLib = () => { save('bt.lib', lib); $('libCount').textContent = lib.length + ' morceau' + (lib.length > 1 ? 'x' : ''); };
+const savePrefs = () => save('bt.prefs', prefs);
+const saveGame = () => save('bt.game', game);
+const inLib = id => lib.some(t => t.id === id);
+const byId = id => lib.find(t => t.id === id);
+
+/* ---------- Thème ---------- */
+function applyTheme() {
+  document.documentElement.dataset.theme = prefs.theme;
+  document.querySelector('meta[name=theme-color]').content = prefs.theme === 'light' ? '#f6f4f9' : '#14121c';
+  $('themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === prefs.theme));
+}
+$('themeSeg').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.t; if (t) { prefs.theme = t; savePrefs(); applyTheme(); } });
+
+/* ---------- Navigation ---------- */
+const titles = { game: 'Partie', lib: 'Bibliothèque', add: 'Ajouter', set: 'Réglages' };
+function show(v) {
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $('nav').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('title').textContent = titles[v];
+  if (v === 'lib') renderLib(true);
+  if (v === 'game') renderSetup();
+  if (v !== 'add') stopPreview();
+  window.scrollTo(0, 0);
+}
+$('nav').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) show(v); });
+
+/* ---------- Connexion ---------- */
+function net() {
+  document.body.classList.toggle('offline', !navigator.onLine);
+  if (!navigator.onLine && game && !cur.paused) { cur.pause(); toast('Connexion perdue : partie en pause'); }
+}
+addEventListener('online', () => { net(); toast('Connexion rétablie'); });
+addEventListener('offline', net);
+
+/* ---------- Écoute rapide (Ajouter) ---------- */
+const prev = new Audio();
+let prevId = null;
+function stopPreview() { prev.pause(); prevId = null; document.querySelectorAll('[data-prev]').forEach(b => b.textContent = '▶'); }
+async function togglePreview(id, btn) {
+  if (prevId === id && !prev.paused) return stopPreview();
+  stopPreview();
+  try {
+    const d = await dz('/track/' + id);
+    if (!d.preview) return toast('Pas d\'extrait pour ce titre');
+    prev.src = d.preview; prevId = id; await prev.play(); btn.textContent = '■';
+  } catch { toast('Lecture impossible'); }
+}
+prev.addEventListener('ended', stopPreview);
+
+/* ---------- Recherche ---------- */
+let results = [];
+function renderResults() {
+  $('addAll').disabled = !results.some(t => !inLib(t.id));
+  $('results').innerHTML = results.length ? results.map(t => `
+    <div class="row">
+      ${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div>
+      <button data-prev="${t.id}" aria-label="Écouter">▶</button>
+      <button data-add="${t.id}" class="${inLib(t.id) ? 'added' : ''}" aria-label="Ajouter">${inLib(t.id) ? '✓' : '+'}</button>
+    </div>`).join('') : '<div class="empty">Aucun résultat avec extrait.</div>';
+}
+async function runSearch(q) {
+  q = q.trim(); if (!q) return;
+  $('results').innerHTML = '<div class="empty">Recherche…</div>';
+  try {
+    let data, m;
+    if ((m = q.match(/deezer\.com\/(?:[a-z]{2}\/)?(playlist|album)\/(\d+)/))) {
+      if (m[1] === 'album') {
+        const al = await dz('/album/' + m[2]);
+        data = { data: (al.tracks?.data || []).map(t => ({ ...t, album: { title: al.title, cover_medium: al.cover_medium } })) };
+      } else data = await dz(`/playlist/${m[2]}/tracks`, { limit: 200 });
+    } else if ((m = q.match(/deezer\.com\/(?:[a-z]{2}\/)?track\/(\d+)/))) {
+      data = { data: [await dz('/track/' + m[1])] };
+    } else if (/deezer\.page\.link|link\.deezer\.com/.test(q)) {
+      $('results').innerHTML = '<div class="empty">Les liens courts ne marchent pas encore : ouvre le lien dans un navigateur et copie l\'adresse complète deezer.com.</div>';
+      return;
+    } else {
+      data = await dz('/search', { q, limit: 40 });
+    }
+    results = (data.data || []).filter(t => t.preview && t.readable !== false).map(toTrack);
+    renderResults();
+  } catch (e) {
+    $('results').innerHTML = `<div class="empty">${e.message === 'offline' ? 'Pas de connexion.' : 'La recherche n\'a pas abouti. Réessaie.'}</div>`;
+  }
+}
+$('searchForm').addEventListener('submit', e => { e.preventDefault(); $('q').blur(); runSearch($('q').value); });
+$('chart').addEventListener('click', async () => {
+  $('results').innerHTML = '<div class="empty">Chargement…</div>';
+  try { const d = await dz('/chart/0/tracks', { limit: 100 }); results = (d.data || []).filter(t => t.preview).map(toTrack); renderResults(); }
+  catch { $('results').innerHTML = '<div class="empty">Chargement impossible.</div>'; }
+});
+$('addAll').addEventListener('click', () => {
+  const add = results.filter(t => !inLib(t.id)); lib.push(...add); saveLib(); renderResults(); toast(add.length + ' morceaux ajoutés');
+});
+$('results').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.prev) return togglePreview(+b.dataset.prev, b);
+  const id = +b.dataset.add, t = results.find(r => r.id === id);
+  if (inLib(id)) { lib = lib.filter(x => x.id !== id); toast('Retiré de la bibliothèque'); }
+  else { lib.push(t); toast('Ajouté'); }
+  saveLib(); renderResults();
+});
+
+/* ---------- Bibliothèque (chargement progressif) ---------- */
+let libShown = 0, libRows = [];
+const PAGE = 40;
+function renderLib(reset) {
+  if (reset) {
+    const f = $('libFilter').value.trim().toLowerCase();
+    libRows = lib.filter(t => !f || (t.title + ' ' + t.artist).toLowerCase().includes(f)).reverse();
+    libShown = 0; $('libList').innerHTML = '';
+    if (!libRows.length) { $('libList').innerHTML = `<div class="empty">${lib.length ? 'Aucun morceau ne correspond.' : 'Bibliothèque vide. Va dans « Ajouter » pour chercher des musiques.'}</div>`; return; }
+  }
+  const part = libRows.slice(libShown, libShown + PAGE);
+  libShown += part.length;
+  $('libList').insertAdjacentHTML('beforeend', part.map(t => `
+    <div class="row" data-id="${t.id}">
+      ${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>${t.start ? `<span class="tag">Début à ${fmt(t.start)}</span>` : ''}</div>
+      <button data-tc="${t.id}" aria-label="Régler le début">⏱</button>
+    </div>`).join(''));
+}
+$('libFilter').addEventListener('input', () => renderLib(true));
+const libObs = new IntersectionObserver(es => { if (es[0].isIntersecting && libShown < libRows.length) renderLib(false); }, { rootMargin: '400px' });
+libObs.observe($('libMore'));
+$('libList').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) openTc(+r.dataset.id); });
+
+/* ---------- Réglage du début (timecode) ---------- */
+let tcTrack = null;
+const tcAudio = new Audio();
+const STEPS = [-10, -5, -1, 1, 5, 10];
+$('tcSteps').innerHTML = STEPS.map(s => `<button data-s="${s}">${s > 0 ? '+' : '−'}${Math.abs(s)} s</button>`).join('');
+function setTc(v) {
+  v = Math.min(25, Math.max(0, Math.round(v * 2) / 2));
+  tcTrack.start = v; $('tcRange').value = v; $('tcVal').textContent = fmt(v); $('tcInput').value = '';
+  saveLib();
+}
+async function openTc(id) {
+  tcTrack = byId(id); if (!tcTrack) return;
+  $('tcImg').src = tcTrack.cover; $('tcT').textContent = tcTrack.title; $('tcA').textContent = tcTrack.artist;
+  setTc(tcTrack.start || 0); $('tcNow').textContent = 'Lecture : —';
+  $('tcBg').classList.add('on');
+  tcAudio.removeAttribute('src');
+  try { const d = await dz('/track/' + id); if (d.preview) { tcAudio.src = d.preview; tcAudio.preload = 'auto'; } }
+  catch { $('tcNow').textContent = 'Extrait indisponible pour le moment (connexion ?)'; }
+}
+function closeTc() { tcAudio.pause(); $('tcBg').classList.remove('on'); renderLib(true); }
+$('tcRange').addEventListener('input', e => setTc(+e.target.value));
+$('tcSteps').addEventListener('click', e => { const s = e.target.closest('button')?.dataset.s; if (s) setTc(tcTrack.start + +s); });
+$('tcApply').addEventListener('click', () => { const v = parseT($('tcInput').value); v == null ? toast('Format attendu : 0:12') : setTc(v); });
+$('tcInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('tcApply').click(); });
+$('tcTest').addEventListener('click', () => {
+  if (!tcAudio.src) return toast('Extrait pas encore chargé');
+  const go = () => { tcAudio.currentTime = tcTrack.start; tcAudio.play().catch(() => toast('Lecture impossible')); };
+  tcAudio.readyState >= 1 ? go() : tcAudio.addEventListener('loadedmetadata', go, { once: true });
+  if (tcAudio.readyState < 1) tcAudio.load();
+});
+$('tcHere').addEventListener('click', () => { if (tcAudio.currentTime) setTc(tcAudio.currentTime); });
+tcAudio.addEventListener('timeupdate', () => { $('tcNow').textContent = 'Lecture : ' + fmt(tcAudio.currentTime); });
+$('tcClose').addEventListener('click', closeTc);
+$('tcBg').addEventListener('click', e => { if (e.target === $('tcBg')) closeTc(); });
+$('tcDel').addEventListener('click', async () => {
+  if (!(await ask('Retirer ce morceau ?', tcTrack.title + ' — ' + tcTrack.artist, 'Retirer'))) return;
+  lib = lib.filter(t => t.id !== tcTrack.id); saveLib(); closeTc();
+});
+
+/* ---------- Partie ---------- */
+const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30];
+function renderSetup() {
+  const inGame = game && game.i < game.queue.length;
+  $('setup').style.display = inGame || game?.done ? 'none' : '';
+  $('play').classList.toggle('on', !!inGame);
+  $('end').classList.toggle('on', !!game?.done);
+  $('optCount').innerHTML = COUNTS.map(c => `<button data-c="${c}" class="${prefs.count === c ? 'on' : ''}">${c || 'Tous'}</button>`).join('');
+  $('optLen').innerHTML = LENS.map(l => `<button data-l="${l}" class="${prefs.len === l ? 'on' : ''}">${l} s</button>`).join('');
+  $('go').disabled = !lib.length;
+  $('goHint').textContent = lib.length ? `${lib.length} morceaux dans la bibliothèque, tirés au hasard.` : 'Ajoute d\'abord des musiques dans « Ajouter ».';
+}
+$('optCount').addEventListener('click', e => { const c = e.target.closest('button')?.dataset.c; if (c != null) { prefs.count = +c; savePrefs(); renderSetup(); } });
+$('optLen').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (l) { prefs.len = +l; savePrefs(); renderSetup(); } });
+
+// Deux lecteurs réutilisés : celui en cours et le suivant, préparé à l'avance.
+let cur = new Audio(), nxt = new Audio();
+[cur, nxt].forEach(a => { a.preload = 'auto'; a.addEventListener('timeupdate', () => a === cur && tick()); a.addEventListener('ended', () => a === cur && tick(true)); a.addEventListener('play', () => a === cur && ui()); a.addEventListener('pause', () => a === cur && ui()); });
+let gen = 0, wake = null;
+
+const curTrack = () => game && byId(game.queue[game.i]);
+const endAt = () => (curTrack()?.start || 0) + game.len;
+
+async function wakeOn() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch {} }
+function wakeOff() { try { wake?.release(); } catch {} wake = null; }
+
+async function prep(audio, track, g) {
+  const d = await dz('/track/' + track.id);
+  if (g !== gen) return false;
+  if (!d.preview) throw new Error('nopreview');
+  audio.pause(); audio.src = d.preview; audio.dataset.id = track.id; audio.load();
+  return true;
+}
+async function prepNext(g) {
+  const id = game.queue[game.i + 1]; nxt.dataset.id = '';
+  const t = id != null && byId(id); if (!t) return;
+  try { await prep(nxt, t, g); } catch { if (g === gen) nxt.dataset.id = ''; }
+}
+function seekPlay(a, t) {
+  const go = () => { a.currentTime = t; a.play().catch(() => { ui(); toast('Appuie sur Lecture'); }); };
+  a.readyState >= 1 ? go() : a.addEventListener('loadedmetadata', go, { once: true });
+}
+async function goTo(i) {
+  const g = ++gen;
+  cur.pause(); game.i = i; game.revealed = false; saveGame();
+  if (i >= game.queue.length) return finish();
+  const t = curTrack();
+  if (!t) return goTo(i + 1);
+  renderPlay();
+  if (nxt.dataset.id === String(t.id)) { [cur, nxt] = [nxt, cur]; }
+  else {
+    $('time').textContent = 'Chargement…';
+    try { if (!(await prep(cur, t, g))) return; }
+    catch (e) {
+      if (g !== gen) return;
+      if (e.message === 'offline' || e.message === 'network' || e.message === 'timeout') { $('time').textContent = 'Connexion nécessaire'; ui(); return; }
+      toast('Extrait indisponible, morceau suivant'); return goTo(i + 1);
+    }
+  }
+  seekPlay(cur, t.start || 0);
+  wakeOn(); media(); prepNext(g);
+}
+function tick(ended) {
+  if (!game || game.done) return;
+  const t = curTrack(); if (!t) return;
+  const st = t.start || 0, el = Math.min(game.len, Math.max(0, cur.currentTime - st));
+  $('ring').style.strokeDashoffset = 282.74 * (1 - el / game.len);
+  $('time').textContent = fmt(el) + ' / ' + fmt(game.len);
+  if ((ended || cur.currentTime >= endAt()) && !cur.paused) cur.pause();
+}
+function ui() {
+  const ready = cur.dataset.id === String(game?.queue[game.i]);
+  $('pp').textContent = ready && !cur.paused ? '❚❚ Pause' : '▶ Lecture';
+}
+function renderPlay() {
+  const t = curTrack(), n = game.queue.length;
+  $('setup').style.display = 'none'; $('end').classList.remove('on'); $('play').classList.add('on');
+  $('num').textContent = `Morceau ${game.i + 1} / ${n}`;
+  $('ring').style.strokeDashoffset = 282.74;
+  if (game.revealed) {
+    $('disc').innerHTML = `<img src="${esc(t.cover)}" alt="">`;
+    $('info').innerHTML = `<div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>`;
+  } else {
+    $('disc').innerHTML = '<span class="q">?</span>';
+    $('info').innerHTML = '<div class="muted">Qui chante ? Quel titre ?</div>';
+  }
+  $('reveal').disabled = game.revealed;
+  $('next').textContent = game.i + 1 >= n ? 'Terminer ›' : 'Suivant ›';
+  ui();
+}
+function media() {
+  if (!('mediaSession' in navigator)) return;
+  const t = curTrack();
+  navigator.mediaSession.metadata = new MediaMetadata(game.revealed
+    ? { title: t.title, artist: t.artist, album: t.album, artwork: [{ src: t.cover, sizes: '250x250' }] }
+    : { title: `Morceau ${game.i + 1} / ${game.queue.length}`, artist: 'Blind Test' });
+}
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', () => $('pp').click());
+  navigator.mediaSession.setActionHandler('pause', () => cur.pause());
+  navigator.mediaSession.setActionHandler('nexttrack', () => $('next').click());
+}
+function startGame() {
+  const ids = shuffle(lib.map(t => t.id));
+  game = { queue: prefs.count ? ids.slice(0, prefs.count) : ids, i: 0, len: prefs.len, revealed: false, done: false };
+  nxt.dataset.id = cur.dataset.id = '';
+  goTo(0);
+}
+function finish() {
+  cur.pause(); nxt.pause(); wakeOff();
+  game.done = true; saveGame();
+  $('play').classList.remove('on'); $('setup').style.display = 'none'; $('end').classList.add('on');
+  $('recap').innerHTML = game.queue.map(byId).filter(Boolean).map((t, k) => `
+    <div class="row">${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}<div class="txt"><div class="t">${k + 1}. ${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div></div>`).join('');
+}
+$('go').addEventListener('click', startGame);
+$('pp').addEventListener('click', () => {
+  if (cur.dataset.id !== String(game.queue[game.i])) return goTo(game.i);
+  if (!cur.paused) return cur.pause();
+  const st = curTrack().start || 0;
+  if (cur.currentTime >= endAt() || cur.currentTime < st) seekPlay(cur, st); else cur.play().catch(() => toast('Lecture impossible'));
+  wakeOn();
+});
+$('replay').addEventListener('click', () => {
+  if (cur.dataset.id !== String(game.queue[game.i])) return goTo(game.i);
+  seekPlay(cur, curTrack().start || 0); wakeOn();
+});
+$('reveal').addEventListener('click', () => { game.revealed = true; saveGame(); renderPlay(); media(); });
+$('next').addEventListener('click', () => goTo(game.i + 1));
+$('quit').addEventListener('click', async () => {
+  if (!(await ask('Arrêter la partie ?', 'La progression de cette partie sera perdue.', 'Arrêter'))) return;
+  gen++; cur.pause(); nxt.pause(); wakeOff(); game = null; saveGame(); renderSetup();
+});
+$('again').addEventListener('click', () => { game = null; saveGame(); renderSetup(); });
+
+// Changement d'application ou appel : pause, reprise à la main.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (game && !cur.paused) cur.pause(); }
+  else if (game && !game.done) wakeOn();
+});
+
+/* ---------- Réglages ---------- */
+$('wipe').addEventListener('click', async () => {
+  if (!lib.length) return toast('La bibliothèque est déjà vide');
+  if (!(await ask('Vider la bibliothèque ?', `${lib.length} morceaux et leurs réglages seront supprimés de ce téléphone.`, 'Vider'))) return;
+  lib = []; saveLib(); toast('Bibliothèque vidée');
+});
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('install').style.display = ''; });
+$('install').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').style.display = 'none'; });
+
+/* ---------- Démarrage ---------- */
+applyTheme(); saveLib(); net(); renderSetup();
+if (game && !game.done && game.i < game.queue.length) {
+  ask('Reprendre la partie ?', `Tu étais au morceau ${game.i + 1} sur ${game.queue.length}.`, 'Reprendre', 'Nouvelle partie').then(ok => {
+    if (ok) { renderPlay(); $('time').textContent = 'Appuie sur Lecture'; }
+    else { game = null; saveGame(); renderSetup(); }
+  });
+} else if (game?.done) { game = null; saveGame(); renderSetup(); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
