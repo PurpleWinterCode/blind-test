@@ -1,5 +1,5 @@
 // Service worker : garde l'application et les pochettes disponibles hors connexion.
-const APP = 'bt-app-v15';
+const APP = 'bt-app-v16';
 const IMG = 'bt-img-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './cats.js'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   // Fichiers de l'application : réseau d'abord, cache si hors connexion.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-cache' })
         .then(r => { const copy = r.clone(); caches.open(APP).then(c => c.put(e.request, copy)); return r; })
         .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
     );
