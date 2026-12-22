@@ -192,6 +192,7 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
 </style>
 <section class="view" id="v-add">
   <h2 class="sub">Catégories prêtes</h2>
+  <button class="pri" id="loadAll" style="width:100%;margin-bottom:10px">Tout charger</button>
   <div class="cats" id="cats"></div>
   <h2 class="sub">Mes catégories</h2>
   <div class="cats" id="myCats"></div>
@@ -227,7 +228,7 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
     <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
     <button class="danger" id="wipe">Vider la bibliothèque</button>
   </div>
-  <p class="muted">Extraits et données fournis par Deezer.<br>Version 16</p>
+  <p class="muted">Extraits et données fournis par Deezer.<br>Version 17</p>
 </section>
 </main>
 
@@ -557,7 +558,30 @@ function renderCats() {
   $('myCats').innerHTML = myCats.map(c => card(c, true)).join('') + '<button class="new" id="newCat">+ Nouvelle catégorie</button>';
   renderAddTo();
 }
-async function importCat(id) {
+let stopAll = false, allRun = null;
+async function importAll() {
+  if (allRun) { stopAll = true; $('loadAll').textContent = 'Arrêt en cours…'; return; }
+  if (importing) return toast('Un import est déjà en cours');
+  if (!navigator.onLine) return toast('Connexion nécessaire');
+  const ids = allCats().map(c => c.id);
+  stopAll = false; allRun = { i: 0, n: ids.length };
+  wakeOn();
+  const before = lib.length;
+  for (const id of ids) {
+    if (stopAll) break;
+    allRun.i++;
+    $('loadAll').textContent = `Chargement ${allRun.i} / ${allRun.n} : ${catName(id)} — appuie pour arrêter`;
+    await importCat(id, true);
+  }
+  const added = lib.length - before, stopped = stopAll;
+  allRun = null; stopAll = false;
+  if (!(game && !game.done)) wakeOff();
+  $('loadAll').textContent = 'Tout charger';
+  fillGenres();
+  toast((stopped ? 'Chargement arrêté : ' : 'Tout est chargé : ') + added + ' nouveaux morceaux');
+}
+$('loadAll').addEventListener('click', importAll);
+async function importCat(id, quiet) {
   if (importing) return toast('Un import est déjà en cours');
   if (!navigator.onLine) return toast('Connexion nécessaire');
   const c = allCats().find(x => x.id === id); if (!c) return;
@@ -572,6 +596,7 @@ async function importCat(id) {
   };
   const usable = t => t.preview && t.readable !== false && !isRemix(t) && !BAD.test(N(t.title + ' ' + t.artist?.name + ' ' + t.album?.title));
   for (const e of list) {
+    if (stopAll) break;
     try {
       if (e.k === 'artist') {
         const r = await dz('/search/artist', { q: e.name, limit: 5 });
@@ -601,8 +626,8 @@ async function importCat(id) {
     importing.done++; renderCats();
     await wait(150);
   }
-  saveLib(); importing = null; renderCats(); fillGenres();
-  toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
+  saveLib(); importing = null; renderCats(); if (!allRun) fillGenres();
+  if (!quiet) toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
 }
 function dropRemixes() {
   const before = lib.length;
@@ -1011,10 +1036,8 @@ $('install').addEventListener('click', async () => { if (!installEvt) return; in
 lib.forEach(x => delete x._gTried);
 renderAddTo(); applyTheme(); dropRemixes(); backfillWorks(); saveLib(); net(); renderSetup(); setTimeout(fillGenres, 1500);
 if (game && !game.done && game.i < game.queue.length) {
-  ask('Reprendre la partie ?', `Tu étais au morceau ${game.i + 1} sur ${game.queue.length}.`, 'Reprendre', 'Nouvelle partie').then(ok => {
-    if (ok) { renderPlay(); $('time').textContent = 'Appuie sur Lecture'; }
-    else { game = null; saveGame(); renderSetup(); }
-  });
+  // Reprise directe là où on s'était arrêté (le navigateur exige un appui sur Lecture pour relancer le son).
+  renderPlay(); $('time').textContent = 'Appuie sur Lecture pour reprendre';
 } else if (game?.done) { game = null; saveGame(); renderSetup(); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
