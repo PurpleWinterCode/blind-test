@@ -1,5 +1,5 @@
 // Service worker : garde l'application et les pochettes disponibles hors connexion.
-const APP = 'bt-app-v14';
+const APP = 'bt-app-v15';
 const IMG = 'bt-img-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './cats.js'];
 

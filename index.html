@@ -715,7 +715,7 @@ $('tcTest').addEventListener('click', () => {
   if (tcAudio.readyState < 1) tcAudio.load();
 });
 $('tcHere').addEventListener('click', () => { if (tcAudio.currentTime) setTc(tcAudio.currentTime); });
-tcAudio.addEventListener('timeupdate', () => { $('tcNow').textContent = 'Lecture : ' + fmt(tcAudio.currentTime); });
+tcAudio.addEventListener('timeupdate', () => { $('tcNow').textContent = 'Lecture : ' + fmt(Math.floor(tcAudio.currentTime * 2) / 2); });
 $('tcClose').addEventListener('click', closeTc);
 $('tcBg').addEventListener('click', e => { if (e.target === $('tcBg')) closeTc(); });
 $('tcDel').addEventListener('click', async () => {
@@ -905,7 +905,7 @@ function tick(ended) {
   const t = curTrack(); if (!t || answer) return;
   const st = t.start || 0, el = Math.min(game.len, Math.max(0, cur.currentTime - st));
   $('ring').style.strokeDashoffset = 282.74 * (1 - el / game.len);
-  $('time').textContent = fmt(el) + ' / ' + fmt(game.len);
+  $('time').textContent = fmt(Math.floor(el)) + ' / ' + fmt(game.len);
   if (ended || cur.currentTime >= endAt()) timeUp();
 }
 function ui() {
