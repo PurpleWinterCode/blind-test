@@ -344,7 +344,7 @@ function dz(path, params = {}) {
     document.head.appendChild(s);
   });
 }
-const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', cover: t.album?.cover_medium || '', start: 0 });
+const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', albumId: t.album?.id || 0, cover: t.album?.cover_medium || '', start: 0 });
 
 /* ---------- État ---------- */
 let lib = load('bt.lib', []);
@@ -397,7 +397,7 @@ function net() {
   document.body.classList.toggle('offline', !navigator.onLine);
   if (!navigator.onLine && game && !cur.paused) { cur.pause(); toast('Connexion perdue : partie en pause'); }
 }
-addEventListener('online', () => { net(); toast('Connexion rétablie'); });
+addEventListener('online', () => { net(); toast('Connexion rétablie'); fillGenres(); });
 addEventListener('offline', net);
 
 /* ---------- Écoute rapide (Ajouter) ---------- */
@@ -441,6 +441,7 @@ function takeOut(id, k) {
   else lib = lib.filter(x => x.id !== id);
 }
 $('addTo').addEventListener('change', renderResults);
+$('results').addEventListener('click', () => setTimeout(fillGenres, 500));
 function renderResults() {
   $('addAll').disabled = !results.some(t => !inTarget(t.id));
   $('results').innerHTML = results.length ? results.map(t => `
@@ -580,7 +581,7 @@ async function importCat(id) {
     importing.done++; renderCats();
     await wait(150);
   }
-  saveLib(); importing = null; renderCats();
+  saveLib(); importing = null; renderCats(); fillGenres();
   toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
 }
 function dropRemixes() {
@@ -704,9 +705,13 @@ $('tcDel').addEventListener('click', async () => {
 
 /* ---------- Partie ---------- */
 const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30], SHOWS = [3, 5, 8, 10];
-const pool = () => { const sel = prefs.cats.filter(c => lib.some(t => (t.cats || []).includes(c))); return sel.length ? lib.filter(t => (t.cats || []).some(c => sel.includes(c))) : lib; };
+// Un morceau de liste perso (ou sans catégorie) compte aussi dans Rock / Métal / Chanson française selon son style Deezer.
+const GENRE_CAT = { 'rock': 'rock', 'metal': 'metal', 'chanson francaise': 'fr', 'variete francaise': 'fr' };
+const genreCat = t => needsGenre(t) && t.genre ? GENRE_CAT[N(t.genre)] : undefined;
+const inCat = (t, c) => (t.cats || []).includes(c) || genreCat(t) === c;
+const pool = () => { const sel = prefs.cats.filter(c => lib.some(t => inCat(t, c))); return sel.length ? lib.filter(t => sel.some(c => inCat(t, c))) : lib; };
 function renderSetup() {
-  const present = allCats().filter(c => lib.some(t => (t.cats || []).includes(c.id)));
+  const present = allCats().filter(c => lib.some(t => inCat(t, c.id)));
   $('catWrap').style.display = present.length ? '' : 'none';
   const sel = prefs.cats.filter(id => present.some(c => c.id === id));
   $('optCats').innerHTML = `<button data-k="" class="${sel.length ? '' : 'on'}">Toutes</button>` + present.map(c => `<button data-k="${c.id}" class="${sel.includes(c.id) ? 'on' : ''}">${esc(c.name)}</button>`).join('');
@@ -788,12 +793,35 @@ const themeOf = t => {
 };
 const albumGenre = {};
 async function ensureGenre(t, albumId) {
-  if (t.genre || !albumId) return;
+  if (t.genre) return 'ok';
+  if (!albumId) return 'none';
   if (!(albumId in albumGenre)) {
-    try { const al = await dz('/album/' + albumId); albumGenre[albumId] = al.genres?.data?.[0]?.name || ''; } catch { return; }
+    try { const al = await dz('/album/' + albumId); albumGenre[albumId] = al.genres?.data?.[0]?.name || ''; } catch { return 'err'; }
   }
   const g = albumGenre[albumId];
-  if (g) { t.genre = GENRE_FR[g] || g; saveLib(); }
+  if (g) { t.genre = GENRE_FR[g] || g; saveLib(); return 'ok'; }
+  return 'none';
+}
+// Récupère en arrière-plan le style des morceaux perso / sans catégorie, pour pouvoir les trier par style.
+let genreRun = null;
+function fillGenres() {
+  if (genreRun || !navigator.onLine) return genreRun;
+  genreRun = (async () => {
+    for (;;) {
+      const t = lib.find(x => needsGenre(x) && !x.genre && !x.noGenre && !x._gTried);
+      if (!t || !navigator.onLine) break;
+      t._gTried = true;
+      let albumId = t.albumId;
+      try { if (!albumId) { const d = await dz('/track/' + t.id); albumId = t.albumId = d.album?.id || 0; await wait(120); } } catch { continue; }
+      const r = await ensureGenre(t, albumId);
+      if (r === 'none') t.noGenre = true;
+      await wait(120);
+    }
+    lib.forEach(x => delete x._gTried); saveLib();
+    genreRun = null;
+    if ($('v-game').classList.contains('on') && !(game && !game.done)) renderSetup();
+  })();
+  return genreRun;
 }
 function paintHidden() {
   const t = curTrack(); if (!t || game.revealed) return;
@@ -948,7 +976,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = 
 $('install').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').style.display = 'none'; });
 
 /* ---------- Démarrage ---------- */
-renderAddTo(); applyTheme(); dropRemixes(); backfillWorks(); saveLib(); net(); renderSetup();
+lib.forEach(x => delete x._gTried);
+renderAddTo(); applyTheme(); dropRemixes(); backfillWorks(); saveLib(); net(); renderSetup(); setTimeout(fillGenres, 1500);
 if (game && !game.done && game.i < game.queue.length) {
   ask('Reprendre la partie ?', `Tu étais au morceau ${game.i + 1} sur ${game.queue.length}.`, 'Reprendre', 'Nouvelle partie').then(ok => {
     if (ok) { renderPlay(); $('time').textContent = 'Appuie sur Lecture'; }
