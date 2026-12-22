@@ -25,7 +25,7 @@ button:active{transform:scale(.97)}
 button.pri{background:var(--acc);color:#fff}
 button.ghost{background:transparent;border:1px solid var(--line)}
 button:disabled{opacity:.45}
-input[type=text],input[type=search],select{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf);padding:0 14px;font-size:16px}
+input[type=text],input[type=search],input[type=number],select{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf);padding:0 14px;font-size:16px}
 h1{font-size:22px;margin:0}h2{font-size:18px;margin:0 0 8px}
 .muted{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -110,7 +110,11 @@ form.search button{flex:none}
       <div id="catWrap"><h2>Catégories</h2>
       <div class="opts chips" id="optCats"></div></div>
       <h2>Nombre de morceaux</h2>
-      <div class="opts" id="optCount"></div>
+      <div class="opts" id="optCount" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+      <div id="cntBox" style="display:none;margin:-8px 0 16px">
+        <div class="mmss" style="margin:0"><button id="cntMinus" aria-label="Moins">−</button><input type="number" id="cntIn" inputmode="numeric" min="1" step="1" aria-label="Nombre de morceaux"><button id="cntPlus" aria-label="Plus">+</button></div>
+        <p class="muted" id="cntHint" style="margin:6px 0 0"></p>
+      </div>
       <h2>Durée de l'extrait</h2>
       <div class="opts" id="optLen"></div>
       <h2>Affichage de la réponse</h2>
@@ -230,6 +234,8 @@ input[type=range]{width:100%;height:48px;accent-color:var(--acc)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .mmss{display:flex;gap:8px;margin-top:8px}
 .mmss input{text-align:center}
+#cntIn{font-size:20px;font-weight:700;text-align:center;-moz-appearance:textfield}
+#cntIn::-webkit-inner-spin-button,#cntIn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .mmss button{flex:none}
 #dlgBg .sheet{text-align:center}
 </style>
@@ -708,14 +714,29 @@ function renderSetup() {
   $('setup').style.display = inGame || game?.done ? 'none' : '';
   $('play').classList.toggle('on', !!inGame);
   $('end').classList.toggle('on', !!game?.done);
-  $('optCount').innerHTML = COUNTS.map(c => `<button data-c="${c}" class="${prefs.count === c ? 'on' : ''}">${c || 'Tous'}</button>`).join('');
+  const custom = !COUNTS.includes(prefs.count) || prefs.countCustom;
+  $('optCount').innerHTML = COUNTS.map(c => `<button data-c="${c}" class="${!custom && prefs.count === c ? 'on' : ''}">${c || 'Tous'}</button>`).join('') +
+    `<button data-c="perso" class="${custom ? 'on' : ''}">Perso</button>`;
+  $('cntBox').style.display = custom ? '' : 'none';
+  if (custom && document.activeElement !== $('cntIn')) $('cntIn').value = prefs.count || '';
+  const avail = pool().length;
+  $('cntHint').textContent = custom ? (prefs.count > avail ? `Seulement ${avail} morceaux disponibles : la partie en aura ${avail}.` : `${avail} morceaux disponibles.`) : '';
   $('optLen').innerHTML = LENS.map(l => `<button data-l="${l}" class="${prefs.len === l ? 'on' : ''}">${l} s</button>`).join('');
   $('optShow').innerHTML = SHOWS.map(v => `<button data-w="${v}" class="${prefs.show === v ? 'on' : ''}">${v} s</button>`).join('');
   const n = pool().length;
   $('go').disabled = !n;
   $('goHint').textContent = n ? `${n} morceaux disponibles, tirés au hasard.` : 'Ajoute d\'abord des musiques dans « Ajouter ».';
 }
-$('optCount').addEventListener('click', e => { const c = e.target.closest('button')?.dataset.c; if (c != null) { prefs.count = +c; savePrefs(); renderSetup(); } });
+$('optCount').addEventListener('click', e => {
+  const c = e.target.closest('button')?.dataset.c; if (c == null) return;
+  if (c === 'perso') { prefs.countCustom = true; if (!prefs.count) prefs.count = 15; savePrefs(); renderSetup(); $('cntIn').focus(); return; }
+  prefs.count = +c; prefs.countCustom = false; savePrefs(); renderSetup();
+});
+const setCount = v => { v = Math.max(1, Math.min(9999, Math.round(v) || 1)); prefs.count = v; prefs.countCustom = true; savePrefs(); renderSetup(); };
+$('cntIn').addEventListener('input', e => { const v = parseInt(e.target.value, 10); if (v > 0) setCount(v); });
+$('cntIn').addEventListener('blur', () => { $('cntIn').value = prefs.count; });
+$('cntMinus').addEventListener('click', () => setCount((prefs.count || 1) - 1));
+$('cntPlus').addEventListener('click', () => setCount((prefs.count || 0) + 1));
 $('optCats').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const k = b.dataset.k;
