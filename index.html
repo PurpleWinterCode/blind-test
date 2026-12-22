@@ -82,7 +82,8 @@ form.search button{flex:none}
 .disc .in{position:absolute;inset:14px;border-radius:50%;background:var(--surf);display:grid;place-items:center;overflow:hidden}
 .disc .in img{width:100%;height:100%;object-fit:cover}
 .disc .q{font-size:96px;font-weight:800;color:var(--acc)}
-.disc .th{font-size:clamp(22px,7.5vw,34px);font-weight:800;line-height:1.1;color:var(--acc);text-align:center;padding:0 22px;overflow-wrap:anywhere}
+.disc{container-type:inline-size}
+.disc .th{font-size:clamp(14px,13cqw,64px);font-weight:800;line-height:1.08;color:var(--acc);text-align:center;padding:0 9%;overflow-wrap:normal;word-break:keep-all;hyphens:manual;white-space:normal;display:block;width:100%;box-sizing:border-box}
 #info .w{color:var(--acc2);font-weight:700;margin-top:2px}
 #num{font-weight:700;color:var(--mute)}
 #info{min-height:64px}
@@ -90,18 +91,36 @@ form.search button{flex:none}
 #info .a{color:var(--mute)}
 #time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
 .ctrl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;width:100%;max-width:420px}
-.ctrl button{min-height:64px}
+.ctrl button{min-height:64px;white-space:nowrap;padding:0 8px}
 #pp{font-size:18px}
 .ctrl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
 .ctrl2 button{min-height:56px}
+#full{grid-column:1/-1}
+#full .sm{display:none}
 #end{display:none}
 #end.on{display:block}
-@media (orientation:landscape) and (max-height:520px){
-  :root{--nav:52px}
-  nav button{min-height:44px;flex-direction:row;gap:6px}
-  .stage{grid-template-columns:auto 1fr;align-items:center;text-align:left;justify-items:start}
-  .disc{width:min(42vh,220px);grid-row:span 4}
-  .ctrl,.ctrl2{max-width:none}
+@media (orientation:landscape) and (min-aspect-ratio:13/9){
+  :root{--nav:48px}
+  nav button{min-height:40px;flex-direction:row;gap:6px}
+  /* En partie : plein écran, sans en-tête ni barre du bas (idéal pour la télé) */
+  body.ingame #top,body.ingame nav,body.ingame #off{display:none}
+  body.ingame main{padding:max(10px,var(--st)) calc(var(--sr) + 3vw) max(10px,var(--sb)) calc(var(--sl) + 3vw)}
+  body.ingame #play{height:calc(100dvh - max(10px,var(--st)) - max(10px,var(--sb)))}
+  .stage{height:100%;padding:0;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:4vw;row-gap:2.2vh;align-items:center;text-align:left;justify-items:stretch}
+  .disc{width:min(86vh,44vw);grid-column:1;grid-row:1/-1;justify-self:center}
+  .stage>*:not(.disc){grid-column:2}
+  #num{font-size:clamp(14px,5vh,30px)}
+  #info{min-height:0;align-self:center}
+  #info .t{font-size:clamp(20px,9vh,56px);line-height:1.1}
+  #info .a,#info .w,#info .muted{font-size:clamp(15px,6vh,34px)}
+  #time{font-size:clamp(13px,4.5vh,24px)}
+  .ctrl,.ctrl2{max-width:none;gap:1.6vw}
+  .ctrl button,.ctrl2 button{min-height:max(44px,13vh);font-size:clamp(14px,4.6vh,26px)}
+  .ctrl2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  #full{grid-column:auto}
+  #full .lg{display:none}
+  #full .sm{display:inline}
+  #pp{font-size:clamp(14px,4.6vh,26px)}
 }
 </style>
 <section class="view on" id="v-game">
@@ -141,8 +160,8 @@ form.search button{flex:none}
       <div class="ctrl2">
         <button class="ghost" id="quit">Arrêter</button>
         <button id="next">Suivant ›</button>
+        <button id="full" class="ghost" style="display:none">♪ <span class="lg">Écouter en entier</span><span class="sm">En entier</span></button>
       </div>
-      <button id="full" class="ghost" style="width:100%;max-width:420px;display:none">♪ Écouter en entier</button>
     </div>
   </div>
 
@@ -388,6 +407,7 @@ function show(v) {
   if (v === 'game') renderSetup();
   if (v === 'add') renderCats();
   if (v !== 'add') stopPreview();
+  syncIngame();
   window.scrollTo(0, 0);
 }
 $('nav').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) show(v); });
@@ -711,6 +731,7 @@ const genreCat = t => needsGenre(t) && t.genre ? GENRE_CAT[N(t.genre)] : undefin
 const inCat = (t, c) => (t.cats || []).includes(c) || genreCat(t) === c;
 const pool = () => { const sel = prefs.cats.filter(c => lib.some(t => inCat(t, c))); return sel.length ? lib.filter(t => sel.some(c => inCat(t, c))) : lib; };
 function renderSetup() {
+  setTimeout(syncIngame);
   const present = allCats().filter(c => lib.some(t => inCat(t, c.id)));
   $('catWrap').style.display = present.length ? '' : 'none';
   const sel = prefs.cats.filter(id => present.some(c => c.id === id));
@@ -827,7 +848,16 @@ function paintHidden() {
   const t = curTrack(); if (!t || game.revealed) return;
   const th = themeOf(t);
   $('disc').innerHTML = th ? `<span class="th">${esc(th)}</span>` : '<span class="q">?</span>';
+  fitTheme();
 }
+// Réduit le texte du centre jusqu'à ce que chaque mot tienne en entier dans le cercle.
+function fitTheme() {
+  const el = $('disc').querySelector('.th'); if (!el) return;
+  el.style.fontSize = '';
+  const box = $('disc'); let size = parseFloat(getComputedStyle(el).fontSize), n = 0;
+  while (n++ < 40 && size > 12 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > box.clientHeight * 0.8)) { size *= 0.93; el.style.fontSize = size + 'px'; }
+}
+addEventListener('resize', () => requestAnimationFrame(fitTheme));
 const endAt = () => (curTrack()?.start || 0) + game.len;
 
 async function wakeOn() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch {} }
@@ -882,6 +912,7 @@ function ui() {
   const ready = cur.dataset.id === String(game?.queue[game.i]);
   $('pp').textContent = ready && !cur.paused ? '❚❚ Pause' : '▶ Lecture';
 }
+function syncIngame() { document.body.classList.toggle('ingame', $('play').classList.contains('on') && $('v-game').classList.contains('on')); }
 function renderPlay() {
   const t = curTrack(), n = game.queue.length;
   $('setup').style.display = 'none'; $('end').classList.remove('on'); $('play').classList.add('on');
@@ -899,6 +930,7 @@ function renderPlay() {
   $('reveal').disabled = game.revealed;
   $('full').style.display = game.revealed ? '' : 'none';
   $('next').textContent = game.i + 1 >= n ? 'Terminer ›' : 'Suivant ›';
+  syncIngame(); fitTheme();
   ui();
 }
 function media() {
@@ -922,7 +954,7 @@ function startGame() {
 function finish() {
   cur.pause(); nxt.pause(); wakeOff();
   game.done = true; saveGame();
-  $('play').classList.remove('on'); $('setup').style.display = 'none'; $('end').classList.add('on');
+  $('play').classList.remove('on'); $('setup').style.display = 'none'; $('end').classList.add('on'); syncIngame();
   $('recap').innerHTML = game.queue.map(byId).filter(Boolean).map((t, k) => `
     <div class="row">${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}<div class="txt"><div class="t">${k + 1}. ${esc(t.title)}</div><div class="a">${esc(t.artist)}${t.work ? ' · ' + esc(t.work) : ''}</div></div></div>`).join('');
 }
