@@ -777,7 +777,29 @@ function timeUp() {
 function holdAnswer() { stopCountdown(); $('time').textContent = 'En pause : Lecture pour continuer, ou Suivant'; }
 
 const curTrack = () => game && byId(game.queue[game.i]);
-const themeOf = t => { const c = t?.cats || []; const sel = prefs.cats.find(x => c.includes(x)); const id = sel || c[0]; return id ? catName(id) : ''; };
+// Au centre : le nom de la catégorie prête (Années 80, Animes…). Pour les listes perso et les morceaux sans catégorie : le style musical Deezer.
+const BUILTIN = new Set(CATS.map(c => c.id));
+const GENRE_FR = { 'Metal': 'Métal', 'Rap/Hip Hop': 'Rap / Hip-hop', 'Alternative': 'Alternatif', 'Classical': 'Classique', 'Electro': 'Électro', 'Films/Games': 'Films / Jeux vidéo', 'Kids': 'Enfants', 'Latin Music': 'Musique latine', 'Asian Music': 'Musique asiatique', 'African Music': 'Musique africaine', 'Brazilian Music': 'Musique brésilienne', 'Indian Music': 'Musique indienne', 'Soul & Funk': 'Soul & Funk', 'Dance': 'Dance', 'Pop': 'Pop', 'Rock': 'Rock', 'Jazz': 'Jazz', 'Reggae': 'Reggae', 'Folk': 'Folk', 'Country': 'Country', 'Blues': 'Blues', 'R&B': 'R&B', 'French Chanson': 'Chanson française' };
+const needsGenre = t => !(t.cats || []).some(c => BUILTIN.has(c));
+const themeOf = t => {
+  const c = (t?.cats || []).filter(x => BUILTIN.has(x));
+  if (c.length) return catName(prefs.cats.find(x => c.includes(x)) || c[0]);
+  return t?.genre || '';
+};
+const albumGenre = {};
+async function ensureGenre(t, albumId) {
+  if (t.genre || !albumId) return;
+  if (!(albumId in albumGenre)) {
+    try { const al = await dz('/album/' + albumId); albumGenre[albumId] = al.genres?.data?.[0]?.name || ''; } catch { return; }
+  }
+  const g = albumGenre[albumId];
+  if (g) { t.genre = GENRE_FR[g] || g; saveLib(); }
+}
+function paintHidden() {
+  const t = curTrack(); if (!t || game.revealed) return;
+  const th = themeOf(t);
+  $('disc').innerHTML = th ? `<span class="th">${esc(th)}</span>` : '<span class="q">?</span>';
+}
 const endAt = () => (curTrack()?.start || 0) + game.len;
 
 async function wakeOn() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch {} }
@@ -788,6 +810,7 @@ async function prep(audio, track, g) {
   if (g !== gen) return false;
   if (!d.preview) throw new Error('nopreview');
   audio.pause(); audio.src = d.preview; audio.dataset.id = track.id; audio.load();
+  if (needsGenre(track) && !track.genre) ensureGenre(track, d.album?.id).then(() => { if (game && curTrack()?.id === track.id) paintHidden(); });
   return true;
 }
 async function prepNext(g) {
