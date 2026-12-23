@@ -230,7 +230,7 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
     <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
     <button class="danger" id="wipe">Vider la bibliothèque</button>
   </div>
-  <p class="muted">Extraits et données fournis par Deezer.<br>Version 18</p>
+  <p class="muted">Extraits et données fournis par Deezer.<br>Version 19</p>
 </section>
 </main>
 
@@ -381,13 +381,30 @@ const CATS = window.BT_CATS || [];
 let myCats = load('bt.mycats', []);
 const saveMy = () => save('bt.mycats', myCats);
 // Catégories proposées d'office, modifiables et supprimables comme les autres.
+// Catégories proposées d'office, modifiables et supprimables comme les autres.
+// v : version de la proposition ; quand elle augmente, les nouvelles lignes sont ajoutées à la catégorie existante.
 const SEEDS = [
-  { id: 'u-ami1', name: 'Sélection d\'un ami', list: '@Gloryhammer\n@Powerwolf\n@Eluveitie\n@Sabaton\n@Elarion' },
-  { id: 'u-paul', name: 'Paul', list: '@The HU' },
+  { id: 'u-ami1', v: 1, name: 'Sélection d\'un ami', list: '@Gloryhammer\n@Powerwolf\n@Eluveitie\n@Sabaton\n@Elarion' },
+  { id: 'u-paul', v: 2, name: 'Paul', list: '@Matmatah #20\n@Iron Maiden #20\n@AC/DC #20\n@Metallica #20\n@Thundermother #20\n@Airbourne #20\n@The HU #20\n@Massilia Sound System #20\n@Soldat Louis #20\n@Raspigaous #20\n@Motörhead #20\n@Rammstein #20\n@Ultra Vomit #20\n@Rage Against the Machine #20\n@Sepultura #20\n@Korn #20\n@System of a Down #20\n@Ray Charles #20\n@Elvis Presley #20\n@Queen #20\n@The Beatles #20\n@The Rolling Stones #20\n@Pink Floyd #20' },
 ];
-{ const done = load('bt.seeds', []); const add = SEEDS.filter(x => !done.includes(x.id) && !myCats.some(c => c.id === x.id));
-  if (add.length) { myCats.push(...add.map(x => ({ ...x }))); saveMy(); }
-  save('bt.seeds', [...new Set([...done, ...SEEDS.map(x => x.id)])]); }
+{
+  let done = load('bt.seeds', {});
+  if (Array.isArray(done)) done = Object.fromEntries(done.map(id => [id, 1]));
+  for (const x of SEEDS) {
+    if ((done[x.id] || 0) >= x.v) continue;
+    const c = myCats.find(m => m.id === x.id);
+    if (!c) myCats.push({ id: x.id, name: x.name, list: x.list });
+    else {
+      // ajoute les nouvelles lignes ; « @The HU » et « @The HU #20 » comptent comme la même ligne
+      const key = l => l.replace(/\s+#\d+\s*$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9@]+/g, ' ').trim();
+      const have = new Set(c.list.split('\n').map(key));
+      const extra = x.list.split('\n').filter(l => !have.has(key(l)));
+      if (extra.length) c.list = (c.list.trim() + '\n' + extra.join('\n')).trim();
+    }
+    done[x.id] = x.v;
+  }
+  saveMy(); save('bt.seeds', done);
+}
 const allCats = () => [...CATS, ...myCats];
 const catName = id => allCats().find(c => c.id === id)?.name || id;
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
