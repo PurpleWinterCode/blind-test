@@ -128,6 +128,8 @@ form.search button{flex:none}
     <div class="card">
       <div id="catWrap"><h2>Catégories</h2>
       <div class="opts chips" id="optCats"></div></div>
+      <h2>Difficulté</h2>
+      <div class="opts" id="optDiff"></div>
       <h2>Nombre de morceaux</h2>
       <div class="opts" id="optCount" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
       <div id="cntBox" style="display:none;margin:-8px 0 16px">
@@ -228,7 +230,7 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
     <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
     <button class="danger" id="wipe">Vider la bibliothèque</button>
   </div>
-  <p class="muted">Extraits et données fournis par Deezer.<br>Version 17</p>
+  <p class="muted">Extraits et données fournis par Deezer.<br>Version 18</p>
 </section>
 </main>
 
@@ -364,7 +366,7 @@ function dz(path, params = {}) {
     document.head.appendChild(s);
   });
 }
-const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', albumId: t.album?.id || 0, cover: t.album?.cover_medium || '', start: 0 });
+const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', albumId: t.album?.id || 0, rank: t.rank ?? null, cover: t.album?.cover_medium || '', start: 0 });
 
 /* ---------- État ---------- */
 let lib = load('bt.lib', []);
@@ -539,7 +541,7 @@ function parseLine(l) {
   l = l.trim(); if (!l) return null;
   let m = l.match(/deezer\.com\/(?:[a-z]{2}\/)?(playlist|album)\/(\d+)/);
   if (m) return { k: 'list', type: m[1], id: m[2] };
-  if (l[0] === '@') return { k: 'artist', name: l.slice(1).trim() };
+  if (l[0] === '@') { const m2 = l.slice(1).trim().match(/^(.*?)(?:\s+#(\d+))?$/); return { k: 'artist', name: m2[1].trim(), n: +m2[2] || 30 }; }
   if (l.includes('|')) { const [artist = '', title = '', work = ''] = l.split('|').map(x => x.trim()); return { k: 'track', artist, title, work }; }
   m = l.split(/\s+[-–—]\s+/);
   if (m.length >= 2) return { k: 'track', artist: m[0], title: m.slice(1).join(' - '), work: '' };
@@ -549,8 +551,9 @@ const entries = c => c.list.split('\n').map(parseLine).filter(Boolean);
 function card(c, mine) {
   const have = lib.filter(t => (t.cats || []).includes(c.id)).length;
   const total = entries(c).length;
+  const approx = entries(c).reduce((n, e) => n + (e.k === 'artist' ? e.n : e.k === 'list' ? 50 : 1), 0);
   const busy = importing?.id === c.id;
-  const sub = busy ? `Import… ${importing.done} / ${total}` : have ? `${have} morceaux · ${mine ? 'Modifier' : 'Mettre à jour'}` : mine ? `${total} ligne${total > 1 ? 's' : ''} · Modifier` : `≈ ${total} titres`;
+  const sub = busy ? `Import… ${importing.done} / ${total}` : have ? `${have} morceaux · ${mine ? 'Modifier' : 'Mettre à jour'}` : mine ? `${total} ligne${total > 1 ? 's' : ''} · Modifier` : `≈ ${approx} titres`;
   return `<button data-${mine ? 'my' : 'cat'}="${c.id}" class="${busy ? 'busy' : have ? 'done' : ''}">${esc(c.name)}<small>${sub}</small></button>`;
 }
 function renderCats() {
@@ -591,6 +594,7 @@ async function importCat(id, quiet) {
   const keep = (hit, work) => {
     let t = byId(hit.id);
     if (!t) { t = toTrack(hit); lib.push(t); added++; }
+    if (t.rank == null && hit.rank != null) t.rank = hit.rank;
     t.cats = [...new Set([...(t.cats || []), id])];
     if (work && !t.work) t.work = work;
   };
@@ -605,7 +609,7 @@ async function importCat(id, quiet) {
         if (!a) { missed.push(e.name); }
         else {
           await wait(150);
-          const top = await dz(`/artist/${a.id}/top`, { limit: 30 });
+          const top = await dz(`/artist/${a.id}/top`, { limit: e.n || 30 });
           const ok = (top.data || []).filter(usable);
           ok.forEach(t => keep(t, ''));
           if (!ok.length) missed.push(e.name);
@@ -754,7 +758,22 @@ const COUNTS = [10, 20, 30, 0], LENS = [10, 15, 20, 30], SHOWS = [3, 5, 8, 10];
 const GENRE_CAT = { 'rock': 'rock', 'metal': 'metal', 'chanson francaise': 'fr', 'variete francaise': 'fr' };
 const genreCat = t => needsGenre(t) && t.genre ? GENRE_CAT[N(t.genre)] : undefined;
 const inCat = (t, c) => (t.cats || []).includes(c) || genreCat(t) === c;
-const pool = () => { const sel = prefs.cats.filter(c => lib.some(t => inCat(t, c))); return sel.length ? lib.filter(t => sel.some(c => inCat(t, c))) : lib; };
+// Difficulté : d'après la popularité Deezer, par tiers de la bibliothèque (le tiers le plus écouté = facile).
+let rankCut = null;
+function cuts() {
+  if (rankCut && rankCut.n === lib.length) return rankCut;
+  const r = lib.map(t => t.rank).filter(x => x > 0).sort((a, b) => a - b);
+  return rankCut = { n: lib.length, lo: r[Math.floor(r.length / 3)] || 0, hi: r[Math.floor(r.length * 2 / 3)] || 0 };
+}
+const diffOf = t => { if (!(t.rank > 0)) return 'mid'; const c = cuts(); return t.rank >= c.hi ? 'easy' : t.rank < c.lo ? 'hard' : 'mid'; };
+const DIFFS = [['', 'Toutes'], ['easy', 'Facile'], ['mid', 'Moyen'], ['hard', 'Difficile']];
+const pool = () => {
+  rankCut = null;
+  const sel = prefs.cats.filter(c => lib.some(t => inCat(t, c)));
+  let p = sel.length ? lib.filter(t => sel.some(c => inCat(t, c))) : lib;
+  if (prefs.diff) p = p.filter(t => diffOf(t) === prefs.diff);
+  return p;
+};
 function renderSetup() {
   setTimeout(syncIngame);
   const present = allCats().filter(c => lib.some(t => inCat(t, c.id)));
@@ -773,6 +792,7 @@ function renderSetup() {
   const avail = pool().length;
   $('cntHint').textContent = custom ? (prefs.count > avail ? `Seulement ${avail} morceaux disponibles : la partie en aura ${avail}.` : `${avail} morceaux disponibles.`) : '';
   $('optLen').innerHTML = LENS.map(l => `<button data-l="${l}" class="${prefs.len === l ? 'on' : ''}">${l} s</button>`).join('');
+  $('optDiff').innerHTML = DIFFS.map(([k, l]) => `<button data-d="${k}" class="${(prefs.diff || '') === k ? 'on' : ''}">${l}</button>`).join('');
   $('optShow').innerHTML = SHOWS.map(v => `<button data-w="${v}" class="${prefs.show === v ? 'on' : ''}">${v} s</button>`).join('');
   const n = pool().length;
   $('go').disabled = !n;
@@ -795,6 +815,7 @@ $('optCats').addEventListener('click', e => {
   else prefs.cats = prefs.cats.includes(k) ? prefs.cats.filter(x => x !== k) : [...prefs.cats, k];
   savePrefs(); renderSetup();
 });
+$('optDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prefs.diff = b.dataset.d; savePrefs(); renderSetup(); });
 $('optShow').addEventListener('click', e => { const w = e.target.closest('button')?.dataset.w; if (w) { prefs.show = +w; savePrefs(); renderSetup(); } });
 $('optLen').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (l) { prefs.len = +l; savePrefs(); renderSetup(); } });
 
@@ -854,14 +875,14 @@ function fillGenres() {
   if (genreRun || !navigator.onLine) return genreRun;
   genreRun = (async () => {
     for (;;) {
-      const t = lib.find(x => needsGenre(x) && !x.genre && !x.noGenre && !x._gTried);
+      const t = lib.find(x => !x._gTried && ((needsGenre(x) && !x.genre && !x.noGenre) || x.rank == null));
       if (!t || !navigator.onLine) break;
       t._gTried = true;
       let albumId = t.albumId;
-      try { if (!albumId) { const d = await dz('/track/' + t.id); albumId = t.albumId = d.album?.id || 0; await wait(120); } } catch { continue; }
-      const r = await ensureGenre(t, albumId);
-      if (r === 'none') t.noGenre = true;
-      await wait(120);
+      try {
+        if (!albumId || t.rank == null) { const d = await dz('/track/' + t.id); albumId = t.albumId = d.album?.id || 0; t.rank = d.rank ?? 0; await wait(120); }
+      } catch { continue; }
+      if (needsGenre(t) && !t.genre && !t.noGenre) { const r = await ensureGenre(t, albumId); if (r === 'none') t.noGenre = true; await wait(120); }
     }
     lib.forEach(x => delete x._gTried); saveLib();
     genreRun = null;
@@ -893,6 +914,7 @@ async function prep(audio, track, g) {
   if (g !== gen) return false;
   if (!d.preview) throw new Error('nopreview');
   audio.pause(); audio.src = d.preview; audio.dataset.id = track.id; audio.load();
+  if (track.rank == null && d.rank != null) { track.rank = d.rank; saveLib(); }
   if (needsGenre(track) && !track.genre) ensureGenre(track, d.album?.id).then(() => { if (game && curTrack()?.id === track.id) paintHidden(); });
   return true;
 }
@@ -995,6 +1017,7 @@ $('pp').addEventListener('click', () => {
 $('replay').addEventListener('click', () => {
   if (cur.dataset.id !== String(game.queue[game.i])) return goTo(game.i);
   clearAnswer();
+  if (game.revealed) { game.revealed = false; saveGame(); renderPlay(); media(); }
   seekPlay(cur, curTrack().start || 0); wakeOn();
 });
 $('reveal').addEventListener('click', () => { game.revealed = true; saveGame(); renderPlay(); media(); });

@@ -121,6 +121,65 @@ Johnny Hallyday|Quelque chose de Tennessee
 Michel Sardou|Être une femme
 Kaoma|Lambada
 Lio|Banana Split
+The Human League|Don't You Want Me
+Simple Minds|Alive and Kicking
+Talk Talk|It's My Life
+Tears for Fears|Mad World
+Eurythmics|Here Comes the Rain Again
+The Cure|Lovesong
+Depeche Mode|Never Let Me Down Again
+New Order|Bizarre Love Triangle
+Echo & the Bunnymen|The Killing Moon
+The Smiths|There Is a Light That Never Goes Out
+The Smiths|This Charming Man
+Siouxsie and the Banshees|Spellbound
+Joy Division|Love Will Tear Us Apart
+Orchestral Manoeuvres in the Dark|Enola Gay
+Visage|Fade to Grey
+Ultravox|Vienna
+Yazoo|Don't Go
+Erasure|A Little Respect
+Bronski Beat|Smalltown Boy
+Frankie Goes to Hollywood|Relax
+Thompson Twins|Hold Me Now
+Howard Jones|What Is Love?
+Level 42|Lessons in Love
+Mr. Mister|Broken Wings
+Men at Work|Down Under
+The Outfield|Your Love
+Huey Lewis & The News|Hip to Be Square
+Kajagoogoo|Too Shy
+Corey Hart|Sunglasses at Night
+Mike + The Mechanics|The Living Years
+Talking Heads|Burning Down the House
+The B-52's|Love Shack
+Billy Ocean|Caribbean Queen
+Midnight Oil|Beds Are Burning
+Crowded House|Don't Dream It's Over
+Tracy Chapman|Fast Car
+Suzanne Vega|Tom's Diner
+Kate Bush|Babooshka
+Sandra|Maria Magdalena
+Modern Talking|You're My Heart, You're My Soul
+C.C. Catch|I Can Lose My Heart Tonight
+Baltimora|Tarzan Boy
+Ryan Paris|Dolce Vita
+Gazebo|I Like Chopin
+Spagna|Call Me
+Taxi Girl|Cherchez le garçon
+Marc Lavoine|Elle a les yeux revolver
+Jean-Luc Lahaye|Femme que j'aime
+François Feldman|Les valses de Vienne
+Philippe Lafontaine|Cœur de loup
+Jakie Quartz|Mise au point
+Sabine Paturel|Les bêtises
+Caroline Loeb|C'est la ouate
+Cookie Dingler|Femme libérée
+Elli et Jacno|Main dans la main
+Stephan Eicher|Combien de temps
+Jean-Patrick Capdevielle|Quand t'es dans le désert
+Mylène Farmer|Tristana
+Rose Laurens|Africa
 ` },
 { id: '90s', name: 'Années 90', list: `
 Nirvana|Smells Like Teen Spirit
@@ -230,6 +289,58 @@ Tonton David|Chacun sa route
 Khaled|Aïcha
 Khaled|Didi
 Wes|Alane
+Pulp|Common People
+Suede|Animal Nitrate
+The Verve|Bitter Sweet Symphony
+Garbage|Stupid Girl
+Portishead|Glory Box
+Massive Attack|Unfinished Sympathy
+Björk|Army of Me
+Placebo|Pure Morning
+Supergrass|Alright
+The Charlatans|The Only One I Know
+Primal Scream|Movin' On Up
+The Stone Roses|Love Spreads
+Weezer|Say It Ain't So
+Bush|Glycerine
+Live|Lightning Crashes
+Collective Soul|Shine
+Counting Crows|Mr. Jones
+Third Eye Blind|Semi-Charmed Life
+Semisonic|Closing Time
+Marcy Playground|Sex and Candy
+Fastball|The Way
+Eagle-Eye Cherry|Save Tonight
+Lighthouse Family|High
+Texas|Say What You Want
+The Cardigans|Lovefool
+Republica|Ready to Go
+Everything but the Girl|Missing
+Dario G|Sunchyme
+Sash!|Ecuador
+Alice Deejay|Better Off Alone
+Faithless|Insomnia
+Moby|Natural Blues
+Underworld|Born Slippy .NUXX
+The Chemical Brothers|Block Rockin' Beats
+Blackstreet|No Diggity
+Warren G|Regulate
+Montell Jordan|This Is How We Do It
+Des'ree|You Gotta Be
+Twenty 4 Seven|Slave to the Music
+Captain Hollywood Project|More and More
+Fun Factory|Close to You
+Masterboy|Feel the Heat of the Night
+Native|Tu planes sur moi
+Mylène Farmer|L'âme-stram-gram
+Liane Foly|Au fur et à mesure
+Pow woW|Le chat
+Jordy|Dur dur d'être bébé !
+Faudel|Tellement N'Brick
+Rachid Taha|Ya Rayah
+Garou|Belle
+Hélène Ségara|Il y a trop de gens qui t'aiment
+Hélène|Je m'appelle Hélène
 ` },
 { id: '2000s', name: 'Années 2000', list: `
 Modjo|Lady
@@ -345,6 +456,55 @@ Superbus|Butterfly
 Magic System|Premier gaou
 Alizée|Moi... Lolita
 Tragédie|Hey Oh
+Keane|Somewhere Only We Know
+Snow Patrol|Chasing Cars
+Razorlight|America
+The Kooks|Naive
+Bloc Party|Banquet
+Yeah Yeah Yeahs|Maps
+The Ting Tings|That's Not My Name
+Lily Allen|Smile
+Kate Nash|Foundations
+Corinne Bailey Rae|Put Your Records On
+KT Tunstall|Suddenly I See
+Natasha Bedingfield|Unwritten
+Scissor Sisters|I Don't Feel Like Dancin'
+Basement Jaxx|Where's Your Head At
+Röyksopp|Eple
+Air|Cherry Blossom Girl
+Phoenix|1901
+Alex Gaudino|Destination Calabria
+Mylo|Drop the Pressure
+Fedde le Grand|Put Your Hands Up for Detroit
+Wiley|Wearing My Rolex
+Dizzee Rascal|Dance wiv Me
+Lumidee|Never Leave You (Uh Oooh, Uh Oooh)
+Ciara|Goodies
+Ne-Yo|So Sick
+Chris Brown|Run It!
+Daniel Powter|Bad Day
+Train|Drops of Jupiter
+Vanessa Carlton|A Thousand Miles
+Michelle Branch|Everywhere
+Jason Mraz|I'm Yours
+Plain White T's|Hey There Delilah
+Hoobastank|The Reason
+Lifehouse|You and Me
+Kyo|Dernière danse
+Superbus|Lola
+Calogero|Face à la mer
+Yannick Noah|Aux arbres citoyens
+Tété|À la faveur de l'automne
+Bénabar|L'effet papillon
+Thomas Dutronc|J'aime plus Paris
+Renan Luce|Les voisins
+Cali|C'est quand le bonheur ?
+Camille|Ta douleur
+Olivia Ruiz|J'traîne des pieds
+Vincent Delerm|Fanny Ardant et moi
+Anaïs|Mon cœur, mon amour
+Emma Daumas|Tu seras
+Bratisla Boys|Stach Stach
 ` },
 { id: '2010s', name: 'Années 2010', list: `
 Pharrell Williams|Happy
@@ -460,6 +620,54 @@ Angèle|Tout oublier
 Dadju|Reine
 Aya Nakamura|Djadja
 Clara Luciani|La grenade
+Two Door Cinema Club|What You Know
+The xx|Intro
+Bastille|Pompeii
+alt-J|Breezeblocks
+Tame Impala|The Less I Know the Better
+Glass Animals|Gooey
+Vance Joy|Riptide
+George Ezra|Budapest
+Rag'n'Bone Man|Human
+James Bay|Hold Back the River
+Passenger|Let Her Go
+Milky Chance|Stolen Dance
+Asaf Avidan|Reckoning Song
+Klingande|Jubel
+Lykke Li|I Follow Rivers
+Woodkid|Run Boy Run
+London Grammar|Strong
+Disclosure|Latch
+Rudimental|Feel the Love
+Duke Dumont|Need U (100%)
+Years & Years|King
+Marina and the Diamonds|Primadonna
+Grimes|Oblivion
+CHVRCHES|The Mother We Share
+M83|Midnight City
+Foals|My Number
+KALEO|Way Down We Go
+Portugal. The Man|Feel It Still
+Cage the Elephant|Cigarette Daydreams
+The Neighbourhood|Sweater Weather
+Kodaline|All I Want
+Ben Howard|Only Love
+Sigrid|Strangers
+Tove Lo|Habits (Stay High)
+Fauve|Blizzard
+La Femme|Sur la planche
+Juliette Armanet|L'amour en solitaire
+Eddy de Pretto|Kid
+Therapie Taxi|Hit Sale
+Fakear|La lune rousse
+Møme|Aloha
+Synapson|All in You
+Boulevard des Airs|Bruxelles
+Jeanne Added|A War Is Coming
+Hoshi|Ta marinière
+Gauvain Sers|Pourvu
+Brigitte|À bouche que veux-tu
+Cœur de pirate|Comme des enfants
 ` },
 { id: 'fr', name: 'Chanson française', list: `
 Édith Piaf|La vie en rose
@@ -563,6 +771,46 @@ Gilbert Montagné|On va s'aimer
 Michel Berger|Le paradis blanc
 Hugues Aufray|Santiano
 Patrick Sébastien|Les sardines
+@Barbara #12
+@Léo Ferré #12
+@Boris Vian #10
+@Serge Reggiani #12
+@Juliette Gréco #10
+@Bourvil #10
+@Georges Moustaki #10
+@Gilbert Bécaud #12
+@Michel Delpech #12
+@Serge Lama #10
+@Hubert-Félix Thiéfaine #12
+@Alain Bashung #12
+@Benjamin Biolay #10
+@Dominique A #10
+@Thomas Fersen #10
+@Juliette #10
+@Arthur H #10
+@CharlElie Couture #8
+@William Sheller #12
+@Michel Jonasz #12
+@Yves Simon #8
+@Jacques Higelin #12
+@Claude Nougaro #12
+@Nino Ferrer #12
+@Christophe #12
+@Maxime Le Forestier #12
+@Julien Clerc #12
+@Véronique Sanson #12
+@Alain Souchon #12
+@Laurent Voulzy #12
+@Francis Cabrel #12
+@Renaud #12
+@Georges Brassens #12
+@Jean Ferrat #12
+@Charles Aznavour #12
+@Jacques Brel #12
+@Édith Piaf #12
+@Henri Salvador #10
+@Camille #10
+@Vincent Delerm #8
 ` },
 { id: 'rapfr', name: 'Rap & urbain français', list: `
 IAM|L'école du micro d'argent
@@ -666,6 +914,46 @@ Naza|Joli bébé
 Tayc|N'y pense plus
 Vegedream|Ramenez la coupe à la maison
 KeBlack|Bazardée
+@IAM #12
+@Suprême NTM #12
+@MC Solaar #12
+@Oxmo Puccino #12
+@Lunatic #8
+@Booba #12
+@Rohff #12
+@La Fouine #10
+@Sexion d'Assaut #10
+@Kery James #12
+@Youssoupha #12
+@Médine #10
+@Nekfeu #12
+@Orelsan #12
+@Lomepal #12
+@Damso #12
+@PNL #12
+@Jul #12
+@Ninho #12
+@SCH #12
+@Niska #10
+@Kaaris #10
+@Alpha Wann #10
+@Freeze Corleone #10
+@Laylow #10
+@Hamza #10
+@Josman #10
+@Dinos #10
+@Vald #12
+@Georgio #10
+@Disiz #12
+@Akhenaton #10
+@Fonky Family #10
+@Ärsenik #8
+@Shurik'n #8
+@Psy 4 de la Rime #8
+@Keny Arkana #10
+@Sniper #10
+@113 #10
+@Gims #12
 ` },
 { id: 'anime', name: 'Animes', list: `
 LiSA|Gurenge|Demon Slayer
@@ -768,6 +1056,51 @@ Yumi Arai|Rouge no Dengon|Kiki la petite sorcière
 Yumi Arai|Yasashisa ni Tsutsumareta nara|Kiki la petite sorcière
 Hikaru Utada|Simple And Clean|Kingdom Hearts
 Origa|Inner Universe|Ghost in the Shell: Stand Alone Complex
+Seatbelts|The Real Folk Blues|Cowboy Bebop
+Origa|Rise|Ghost in the Shell: S.A.C. 2nd GIG
+Mika Nakashima|Glamorous Sky|NANA
+Anna Tsuchiya|Rose|NANA
+Aqua Timez|Alones|Bleach
+the pillows|Ride on Shooting Star|FLCL
+the pillows|Little Busters|FLCL
+Do As Infinity|Fukai Mori|InuYasha
+V6|Change the World|InuYasha
+Every Little Thing|Grip!|InuYasha
+Tia|Deal with the Devil|Kakegurui
+Yousei Teikoku|Kuusou Mesorogiwi|Mirai Nikki
+Ling tosite sigure|Abnormalize|Psycho-Pass
+EGOIST|Namae no Nai Kaibutsu|Psycho-Pass
+ZAQ|Sparkling Daydream|Chūnibyō
+May'n|Lion|Macross Frontier
+Yuki Kajiura|Swordland|Sword Art Online
+Kalafina|Oblivious|Kara no Kyōkai
+Aimer|Ref:rain|Koi wa Ameagari no You ni
+Aimer|Deep down|Chainsaw Man
+Vaundy|Todome no Ichigeki|Spy x Family
+TOOBOE|Chainsaw Blood|Chainsaw Man
+Maximum the Hormone|Zetsubou Billy|Death Note
+NIGHTMARE|the WORLD|Death Note
+NIGHTMARE|Alumina|Death Note
+Hiroyuki Sawano|Vogel im Käfig|L'Attaque des Titans
+Hiroyuki Sawano|Call Your Name|L'Attaque des Titans
+Hiroyuki Sawano|aLIEz|Aldnoah.Zero
+Hiroyuki Sawano|Before My Body Is Dry|Kill la Kill
+Eir Aoi|Sirius|Kill la Kill
+Eir Aoi|Innocence|Sword Art Online
+Taku Iwasaki|Libera Me From Hell|Gurren Lagann
+Loren & Mash|Thanatos -If I Can't Be Yours-|The End of Evangelion
+Takayoshi Tanimoto|Dragon Soul|Dragon Ball Kai
+GENERATIONS from EXILE TRIBE|Hard Knock Days|One Piece
+D-51|Brand New World|One Piece
+Aya Hirano|Hare Hare Yukai|La Mélancolie de Haruhi Suzumiya
+Aya Hirano|God Knows...|La Mélancolie de Haruhi Suzumiya
+Hōkago Tea Time|Don't say "lazy"|K-On!
+Hōkago Tea Time|Cagayake! Girls|K-On!
+μ's|Snow Halation|Love Live!
+Konomi Suzuki|This game|No Game No Life
+Konomi Suzuki|Redo|Re:Zero
+MYTH & ROID|Paradisus-Paradoxum|Re:Zero
+fhána|Aozora no Rhapsody|Miss Kobayashi's Dragon Maid
 ` },
 { id: 'jeunesse', name: 'Génériques jeunesse', hint: 'générique', list: `
 Bernard Minet|Les Chevaliers du Zodiaque|Les Chevaliers du Zodiaque
@@ -872,6 +1205,38 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Sakura, chasseuse de cartes|Card Captor Sakura
 |Cédric|Cédric
 |Fifi Brindacier|Fifi Brindacier
+|Gigi|Gigi
+|Creamy|Creamy, merveilleuse Creamy
+|Les Popples|Les Popples
+|Robotech|Robotech
+|Mask|Mask
+|Spider-Man|Spider-Man
+|X-Men|X-Men
+|Batman, la série animée|Batman
+|Gargoyles|Gargoyles
+|Les Malheurs de Sophie|Les Malheurs de Sophie
+|Winnie l'ourson|Winnie l'ourson
+|Garfield et ses amis|Garfield
+|Oggy et les Cafards|Oggy et les Cafards
+|Les Triplés|Les Triplés
+|Yakari|Yakari
+|Franklin|Franklin
+|Arthur|Arthur
+|Inazuma Eleven|Inazuma Eleven
+|Shaman King|Shaman King
+|Kaeloo|Kaeloo
+|Les Lapins Crétins|Les Lapins Crétins : Invasion
+|Atomic Betty|Atomic Betty
+|Jimmy Neutron|Jimmy Neutron
+|Danny Fantôme|Danny Fantôme
+|Avatar, le dernier maître de l'air|Avatar, le dernier maître de l'air
+|Phinéas et Ferb|Phinéas et Ferb
+|Ben 10|Ben 10
+|Foot 2 Rue|Foot 2 Rue
+|Les Petits Malins|Les Petits Malins
+|Marcelino|Marcelino
+|Tom et Jerry|Tom et Jerry
+|Les Looney Tunes|Les Looney Tunes
 ` },
 { id: 'series', name: 'Séries', hint: 'générique série', list: `
 Ramin Djawadi|Game of Thrones|Game of Thrones
@@ -977,6 +1342,44 @@ Woodkid|Goliath|Arcane
 |Desperate Housewives|Desperate Housewives
 |Ma sorcière bien-aimée|Ma sorcière bien-aimée
 |Joséphine, ange gardien|Joséphine, ange gardien
+Ramin Djawadi|Light of the Seven|Game of Thrones
+Max Richter|On the Nature of Daylight|The Leftovers
+Michael Giacchino|Life and Death|Lost
+Jeff Russo|Fargo|Fargo
+Natalie Holt|TVA|Loki
+Cristobal Tapia de Veer|Aloha!|The White Lotus
+Hildur Guðnadóttir|Bridge of Death|Chernobyl
+Kansas|Carry On Wayward Son|Supernatural
+Julee Cruise|Falling|Twin Peaks
+Sia|Breathe Me|Six Feet Under
+Imogen Heap|Hide and Seek|Newport Beach
+Explosions in the Sky|Your Hand in Mine|Friday Night Lights
+Badfinger|Baby Blue|Breaking Bad
+Labrinth|Forever|Euphoria
+Linda Ronstadt|Long Long Time|The Last of Us
+Lady Gaga|Bloody Mary|Mercredi
+Mogwai|Hungry Face|Les Revenants
+|Premiers Baisers|Premiers Baisers
+|Ma famille d'abord|Ma famille d'abord
+|Notre belle famille|Notre belle famille
+|Navarro|Navarro
+|Julie Lescaut|Julie Lescaut
+|Louis la Brocante|Louis la Brocante
+|Derrick|Derrick
+|Inspecteur Barnaby|Inspecteur Barnaby
+|Arabesque|Arabesque
+|Walker, Texas Ranger|Walker, Texas Ranger
+|Urgences|Urgences
+|Un, dos, tres|Un, dos, tres
+|Alf|Alf
+|Madame est servie|Madame est servie
+|Le Flic de Shanghai|Le Flic de Shanghai
+|Les Envahisseurs|Les Envahisseurs
+|Le Prisonnier|Le Prisonnier
+|Thierry la Fronde|Thierry la Fronde
+|Zorro|Zorro
+|Amicalement vôtre|Amicalement vôtre
+|Les Brigades du Tigre|Les Brigades du Tigre
 ` },
 { id: 'films', name: 'Films', list: `
 Céline Dion|My Heart Will Go On|Titanic
@@ -1081,6 +1484,49 @@ Justin Timberlake|Can't Stop the Feeling!|Les Trolls
 Pharrell Williams|Happy|Moi, moche et méchant 2
 Wiz Khalifa|See You Again|Fast & Furious 7
 Ryan Gosling|City of Stars|La La Land
+Ennio Morricone|L'estasi dell'oro|Le Bon, la Brute et le Truand
+Ennio Morricone|Man with a Harmonica|Il était une fois dans l'Ouest
+Ennio Morricone|Deborah's Theme|Il était une fois en Amérique
+Ennio Morricone|Cinema Paradiso|Cinema Paradiso
+John Williams|Theme from Schindler's List|La Liste de Schindler
+John Williams|Across the Stars|Star Wars : L'Attaque des clones
+James Horner|Southampton|Titanic
+James Horner|The Ludlows|Légendes d'automne
+Hans Zimmer|Tennessee|Pearl Harbor
+Hans Zimmer|Mombasa|Inception
+Hans Zimmer|Day One|Interstellar
+Hans Zimmer|Paul's Dream|Dune
+Clint Mansell|Lux Aeterna|Requiem for a Dream
+Thomas Newman|Any Other Name|American Beauty
+Annie Lennox|Into the West|Le Seigneur des anneaux : Le Retour du roi
+Ludovico Einaudi|Fly|Intouchables
+Ludovico Einaudi|Una mattina|Intouchables
+Alexandre Desplat|Mr. Moustafa|The Grand Budapest Hotel
+Trent Reznor|Hand Covers Bruise|The Social Network
+Daft Punk|Derezzed|Tron : L'Héritage
+Kavinsky|Nightcall|Drive
+College|A Real Hero|Drive
+Michael Nyman|The Heart Asks Pleasure First|La Leçon de piano
+Elmer Bernstein|The Magnificent Seven|Les Sept Mercenaires
+Maurice Jarre|Lara's Theme|Le Docteur Jivago
+Maurice Jarre|Lawrence of Arabia|Lawrence d'Arabie
+Georges Delerue|Thème de Camille|Le Mépris
+Michel Legrand|Les Moulins de mon cœur|L'Affaire Thomas Crown
+Michel Legrand|Chanson des jumelles|Les Demoiselles de Rochefort
+Michel Legrand|Je ne pourrai jamais vivre sans toi|Les Parapluies de Cherbourg
+Vladimir Cosma|Le Grand Blond avec une chaussure noire|Le Grand Blond avec une chaussure noire
+Vladimir Cosma|Les Aventures de Rabbi Jacob|Les Aventures de Rabbi Jacob
+Bruno Coulais|Cerf-volant|Les Choristes
+Air|Playground Love|Virgin Suicides
+Simon & Garfunkel|The Sound of Silence|Le Lauréat
+Harry Nilsson|Everybody's Talkin'|Macadam Cowboy
+B.J. Thomas|Raindrops Keep Fallin' on My Head|Butch Cassidy et le Kid
+Bob Dylan|Knockin' on Heaven's Door|Pat Garrett et Billy le Kid
+Gary Jules|Mad World|Donnie Darko
+Peter Gabriel|In Your Eyes|Un monde pour nous
+The Proclaimers|I'm Gonna Be (500 Miles)|Benny & Joon
+Goblin|Suspiria|Suspiria
+Joe Hisaishi|Summer|L'Été de Kikujiro
 ` },
 { id: 'disney', name: 'Disney & Pixar', hint: 'disney', list: `
 |Libérée, délivrée|La Reine des neiges
@@ -1183,6 +1629,51 @@ High School Musical Cast|We're All in This Together|High School Musical
 High School Musical Cast|Breaking Free|High School Musical
 Demi Lovato|This Is Me|Camp Rock
 Idina Menzel|Show Yourself|La Reine des neiges 2
+Lillias White|Zero to Hero|Hercule
+Phil Collins|Strangers Like Me|Tarzan
+Phil Collins|On My Way|Frère des ours
+Phil Collins|Look Through My Eyes|Frère des ours
+Tina Turner|Great Spirits|Frère des ours
+Jeremy Irons|Be Prepared|Le Roi lion
+Tony Jay|Hellfire|Le Bossu de Notre-Dame
+Tom Hulce|Out There|Le Bossu de Notre-Dame
+Pat Carroll|Poor Unfortunate Souls|La Petite Sirène
+Brad Kane|One Jump Ahead|Aladdin
+Donna Murphy|Mother Knows Best|Raiponce
+Jonathan Groff|Reindeer(s) Are Better Than People|La Reine des neiges
+Josh Gad|In Summer|La Reine des neiges
+Kristen Bell|For the First Time in Forever|La Reine des neiges
+Kristen Bell|Love Is an Open Door|La Reine des neiges
+Josh Gad|When I Am Older|La Reine des neiges 2
+Jonathan Groff|Lost in the Woods|La Reine des neiges 2
+Kristen Bell|The Next Right Thing|La Reine des neiges 2
+Lin-Manuel Miranda|We Know the Way|Vaiana
+Christopher Jackson|Where You Are|Vaiana
+Stephanie Beatriz|The Family Madrigal|Encanto
+Diane Guerrero|What Else Can I Do?|Encanto
+Stephanie Beatriz|Waiting on a Miracle|Encanto
+Ariana DeBose|This Wish|Wish
+Sarah McLachlan|When She Loved Me|Toy Story 2
+Randy Newman|Strange Things|Toy Story
+Randy Newman|Our Town|Cars
+Michael Giacchino|The Incredits|Les Indestructibles
+Michael Giacchino|Bundle of Joy|Vice-versa
+Thomas Newman|Define Dancing|WALL·E
+Peter Gabriel|Down to Earth|WALL·E
+Thomas Newman|Nemo Egg (Main Title)|Le Monde de Nemo
+Mark Keali'i Ho'omalu|He Mele No Lilo|Lilo & Stitch
+Dr. John|Down in New Orleans|La Princesse et la Grenouille
+Keith David|Friends on the Other Side|La Princesse et la Grenouille
+Tom Jones|Perfect World|Kuzco
+Fall Out Boy|Immortals|Les Nouveaux Héros
+Miley Cyrus|I Thought I Lost You|Volt
+Peggy Lee|He's a Tramp|La Belle et le Clochard
+Nancy Adams|Love|Robin des Bois
+Bill Lee|Cruella De Vil|Les 101 Dalmatiens
+Naomi Scott|Speechless|Aladdin (2019)
+Beyoncé|Spirit|Le Roi lion (2019)
+Emily Blunt|The Place Where Lost Things Go|Le Retour de Mary Poppins
+Amy Adams|Happy Working Song|Il était une fois
 ` },
 { id: 'jv', name: 'Jeux vidéo', list: `
 Toby Fox|Megalovania|Undertale
@@ -1285,6 +1776,50 @@ Mick Gordon|At Doom's Gate|Doom
 Mick Gordon|Cultist Base|Doom Eternal
 Toby Fox|Bonetrousle|Undertale
 Toby Fox|Death by Glamour|Undertale
+Nobuo Uematsu|Liberi Fatali|Final Fantasy VIII
+Nobuo Uematsu|Dancing Mad|Final Fantasy VI
+Nobuo Uematsu|Otherworld|Final Fantasy X
+Rikki|Suteki da ne|Final Fantasy X
+Yoko Shimomura|Vector to the Heavens|Kingdom Hearts II
+Yoko Shimomura|Somnus|Final Fantasy XV
+Yasunori Mitsuda|To Far Away Times|Chrono Trigger
+Lotus Juice|Mass Destruction|Persona 3
+Shihoko Hirata|Your Affection|Persona 4
+Shihoko Hirata|Reach Out to the Truth|Persona 4
+Lyn|Wake Up, Get Up, Get Out There|Persona 5
+Motoi Sakuraba|Soul of Cinder|Dark Souls III
+Yuka Kitamura|Lady Maria of the Astral Clocktower|Bloodborne
+Yuka Kitamura|Malenia, Blade of Miquella|Elden Ring
+Tsukasa Saitoh|Elden Ring|Elden Ring
+Mick Gordon|Hellwalker|Doom Eternal
+Brian Tyler|Assassin's Creed IV Black Flag Main Theme|Assassin's Creed IV
+The Five Stars|Atom Bomb Baby|Fallout 4
+Gareth Coker|Ori and the Will of the Wisps|Ori and the Will of the Wisps
+Christopher Larkin|Mantis Lords|Hollow Knight
+Christopher Larkin|Radiance|Hollow Knight
+Lena Raine|Scattered and Lost|Celeste
+Lena Raine|Confronting Myself|Celeste
+Toby Fox|Asgore|Undertale
+Toby Fox|Bergentrückung|Undertale
+Toby Fox|Snowdin Town|Undertale
+Toby Fox|THE WORLD REVOLVING|Deltarune
+Toby Fox|BIG SHOT|Deltarune
+Darren Korb|Out of Tartarus|Hades
+Darren Korb|Lament of Orpheus|Hades
+Darren Korb|We All Become|Transistor
+Kristofer Maddigan|Floral Fury|Cuphead
+Kristofer Maddigan|Don't Deal with the Devil|Cuphead
+ConcernedApe|Stardew Valley Overture|Stardew Valley
+Scott Lloyd Shelly|Overworld Day|Terraria
+Jake Kaufman|Strike the Earth!|Shovel Knight
+M.O.O.N.|Hydrogen|Hotline Miami
+Martin O'Donnell|Never Forget|Halo 3
+Faunts|M4 Part II|Mass Effect
+Jonathan Coulton|Want You Gone|Portal 2
+Ellen McLain|Cara Mia Addio!|Portal 2
+Marcin Przybyłowicz|The Wolven Storm|The Witcher 3
+SAMURAI|Chippin' In|Cyberpunk 2077
+Masayoshi Soken|Answers|Final Fantasy XIV
 ` },
 { id: 'rock', name: 'Rock', list: `
 Queen|Bohemian Rhapsody
@@ -1406,6 +1941,47 @@ BB Brunes|Dis-moi
 Dionysos|Song for Jedi
 Les Négresses Vertes|Voilà l'été
 Mano Negra|Mala Vida
+@The Beatles #12
+@The Rolling Stones #12
+@Led Zeppelin #12
+@Pink Floyd #12
+@The Who #12
+@The Doors #12
+@Queen #12
+@AC/DC #12
+@David Bowie #12
+@The Clash #10
+@Ramones #10
+@The Cure #12
+@Joy Division #8
+@The Smiths #10
+@Pixies #10
+@Sonic Youth #8
+@Nirvana #12
+@Pearl Jam #12
+@Soundgarden #10
+@Alice in Chains #10
+@Radiohead #12
+@Blur #10
+@Oasis #12
+@Muse #12
+@Placebo #12
+@Arctic Monkeys #12
+@The Strokes #10
+@The White Stripes #10
+@Queens of the Stone Age #10
+@Foo Fighters #12
+@Red Hot Chili Peppers #12
+@The Black Keys #10
+@Franz Ferdinand #10
+@Interpol #8
+@The Libertines #8
+@Noir Désir #12
+@Téléphone #12
+@Indochine #12
+@Louise Attaque #10
+@Dionysos #8
+@Bérurier Noir #8
 ` },
 { id: 'metal', name: 'Métal', list: `
 Metallica|Master of Puppets
@@ -1528,5 +2104,56 @@ Mass Hysteria|Furia
 Ultra Vomit|Kammthaar
 Wardruna|Helvegen
 Heilung|Krigsgaldr
+@Metallica #15
+@Iron Maiden #15
+@Black Sabbath #12
+@Judas Priest #12
+@Megadeth #12
+@Slayer #10
+@Anthrax #8
+@Pantera #10
+@Sepultura #10
+@Motörhead #10
+@Dio #8
+@Slipknot #12
+@Korn #10
+@System of a Down #12
+@Rammstein #15
+@Gojira #12
+@Mastodon #10
+@Opeth #8
+@Tool #10
+@Meshuggah #8
+@Lamb of God #8
+@Trivium #8
+@Avenged Sevenfold #10
+@Machine Head #8
+@Nightwish #12
+@Within Temptation #10
+@Epica #10
+@Blind Guardian #10
+@Helloween #10
+@Stratovarius #8
+@HammerFall #8
+@Amon Amarth #10
+@Arch Enemy #10
+@In Flames #8
+@Dark Tranquillity #8
+@Children of Bodom #8
+@Ensiferum #8
+@Korpiklaani #8
+@Alestorm #10
+@Wintersun #6
+@Behemoth #8
+@Dimmu Borgir #8
+@Ghost #12
+@Architects #8
+@Parkway Drive #8
+@Bring Me the Horizon #10
+@Lorna Shore #6
+@BABYMETAL #8
+@Avatar #8
+@Dagoba #6
+@Mass Hysteria #8
 ` },
 ];
