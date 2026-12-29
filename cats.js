@@ -955,7 +955,7 @@ KeBlack|Bazardée
 @113 #10
 @Gims #12
 ` },
-{ id: 'anime', name: 'Animes', list: `
+{ id: 'anime', name: 'Animes', hint: 'générique', list: `
 LiSA|Gurenge|Demon Slayer
 LiSA|Homura|Demon Slayer : Le train de l'infini
 LiSA|crossing field|Sword Art Online
@@ -1101,25 +1101,13 @@ Konomi Suzuki|This game|No Game No Life
 Konomi Suzuki|Redo|Re:Zero
 MYTH & ROID|Paradisus-Paradoxum|Re:Zero
 fhána|Aozora no Rhapsody|Miss Kobayashi's Dragon Maid
-` },
-{ id: 'jeunesse', name: 'Génériques jeunesse', hint: 'générique', list: `
 Bernard Minet|Les Chevaliers du Zodiaque|Les Chevaliers du Zodiaque
 Bernard Minet|Dragon Ball Z|Dragon Ball Z
 Ariane|Dragon Ball|Dragon Ball
 Jean-Jacques Debout|Capitaine Flam|Capitaine Flam
 Noam|Goldorak|Goldorak
 Claude Lombard|Les Mystérieuses Cités d'or|Les Mystérieuses Cités d'or
-Chantal Goya|Bécassine, c'est ma cousine
 |Pokémon, attrapez-les tous|Pokémon
-|Il était une fois la vie|Il était une fois… la Vie
-|Il était une fois l'Homme|Il était une fois… l'Homme
-|Inspecteur Gadget|Inspecteur Gadget
-|Les Schtroumpfs|Les Schtroumpfs
-|Bob l'éponge|Bob l'éponge
-|Totally Spies|Totally Spies!
-|Code Lyoko|Code Lyoko
-|Les Razmoket|Les Razmoket
-|Les Mondes engloutis|Les Mondes engloutis
 |Olive et Tom|Olive et Tom
 |Albator|Albator
 |Candy|Candy
@@ -1132,10 +1120,40 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Dragon Ball GT|Dragon Ball GT
 |Lady Oscar|Lady Oscar
 |Ulysse 31|Ulysse 31
-|Musclor|Les Maîtres de l'univers
 |Cobra|Cobra
 |Signé Cat's Eyes|Signé Cat's Eyes
 |Max et Compagnie|Max et Compagnie
+|Maya l'abeille|Maya l'abeille
+|Heidi|Heidi
+|Rémi sans famille|Rémi sans famille
+|Tom Sawyer|Tom Sawyer
+|Hamtaro|Hamtaro
+|Yu-Gi-Oh!|Yu-Gi-Oh!
+|Digimon|Digimon Adventure
+|Beyblade|Beyblade
+|One Piece|One Piece
+|Naruto|Naruto
+|Bouba|Bouba
+|Docteur Slump|Docteur Slump
+|Sakura, chasseuse de cartes|Card Captor Sakura
+|Gigi|Gigi
+|Creamy|Creamy, merveilleuse Creamy
+|Robotech|Robotech
+|Inazuma Eleven|Inazuma Eleven
+|Shaman King|Shaman King
+` },
+{ id: 'jeunesse', name: 'Génériques jeunesse', hint: 'générique', list: `
+Chantal Goya|Bécassine, c'est ma cousine
+|Il était une fois la vie|Il était une fois… la Vie
+|Il était une fois l'Homme|Il était une fois… l'Homme
+|Inspecteur Gadget|Inspecteur Gadget
+|Les Schtroumpfs|Les Schtroumpfs
+|Bob l'éponge|Bob l'éponge
+|Totally Spies|Totally Spies!
+|Code Lyoko|Code Lyoko
+|Les Razmoket|Les Razmoket
+|Les Mondes engloutis|Les Mondes engloutis
+|Musclor|Les Maîtres de l'univers
 |Bioman|Bioman
 |San Ku Kaï|San Ku Kaï
 |X-Or|X-Or
@@ -1149,10 +1167,6 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Oui-Oui|Oui-Oui
 |Babar|Babar
 |Barbapapa|Barbapapa
-|Maya l'abeille|Maya l'abeille
-|Heidi|Heidi
-|Rémi sans famille|Rémi sans famille
-|Tom Sawyer|Tom Sawyer
 |Le Tour du monde en 80 jours|Le Tour du monde de Willy Fog
 |Lucky Luke|Lucky Luke
 |Casimir|L'Île aux enfants
@@ -1160,12 +1174,6 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Les Bisounours|Les Bisounours
 |Rahan|Rahan
 |Le Collège fou fou fou|Le Collège fou fou fou
-|Hamtaro|Hamtaro
-|Yu-Gi-Oh!|Yu-Gi-Oh!
-|Digimon|Digimon Adventure
-|Beyblade|Beyblade
-|One Piece|One Piece
-|Naruto|Naruto
 |Les Supers Nanas|Les Supers Nanas
 |Le Laboratoire de Dexter|Le Laboratoire de Dexter
 |Kim Possible|Kim Possible
@@ -1194,21 +1202,15 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Tintin|Les Aventures de Tintin
 |Spirou|Spirou
 |Les Visiteurs du mercredi|Les Visiteurs du mercredi
-|Bouba|Bouba
 |Pinocchio|Pinocchio
 |Les Fous du volant|Les Fous du volant
-|Docteur Slump|Docteur Slump
 |Tom-Tom et Nana|Tom-Tom et Nana
 |Les Animaux du Bois de Quat'sous|Les Animaux du Bois de Quat'sous
 |Le Petit Prince|Le Petit Prince
 |Dora l'exploratrice|Dora l'exploratrice
-|Sakura, chasseuse de cartes|Card Captor Sakura
 |Cédric|Cédric
 |Fifi Brindacier|Fifi Brindacier
-|Gigi|Gigi
-|Creamy|Creamy, merveilleuse Creamy
 |Les Popples|Les Popples
-|Robotech|Robotech
 |Mask|Mask
 |Spider-Man|Spider-Man
 |X-Men|X-Men
@@ -1222,8 +1224,6 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Yakari|Yakari
 |Franklin|Franklin
 |Arthur|Arthur
-|Inazuma Eleven|Inazuma Eleven
-|Shaman King|Shaman King
 |Kaeloo|Kaeloo
 |Les Lapins Crétins|Les Lapins Crétins : Invasion
 |Atomic Betty|Atomic Betty
@@ -1528,152 +1528,89 @@ The Proclaimers|I'm Gonna Be (500 Miles)|Benny & Joon
 Goblin|Suspiria|Suspiria
 Joe Hisaishi|Summer|L'Été de Kikujiro
 ` },
-{ id: 'disney', name: 'Disney & Pixar', hint: 'disney', list: `
+{ id: 'disney', name: 'Disney & Pixar', hint: 'disney', lang: 'fr', list: `
 |Libérée, délivrée|La Reine des neiges
 |Je voudrais un bonhomme de neige|La Reine des neiges
-|Pour la première fois|La Reine des neiges
+|L'amour est un cadeau|La Reine des neiges
+|En été|La Reine des neiges
 |Dans un autre monde|La Reine des neiges 2
 |Montre-toi|La Reine des neiges 2
+|Quand je serai plus grand|La Reine des neiges 2
 |Hakuna Matata|Le Roi lion
 |L'histoire de la vie|Le Roi lion
 |Je voudrais déjà être roi|Le Roi lion
 |Soyez prêtes|Le Roi lion
 |L'amour brille sous les étoiles|Le Roi lion
+|Nous sommes un|Le Roi lion 2
 |Ce rêve bleu|Aladdin
 |Prince Ali|Aladdin
 |Nuit d'Arabie|Aladdin
 |Je suis ton meilleur ami|Aladdin
+|Parler|Aladdin (2019)
 |Sous l'océan|La Petite Sirène
 |Partir là-bas|La Petite Sirène
 |Embrasse-la|La Petite Sirène
 |Pauvres âmes en perdition|La Petite Sirène
+|Les poissons|La Petite Sirène
 |Histoire éternelle|La Belle et la Bête
 |C'est la fête|La Belle et la Bête
 |Belle|La Belle et la Bête
 |Gaston|La Belle et la Bête
 |Il en faut peu pour être heureux|Le Livre de la jungle
 |Être un homme comme vous|Le Livre de la jungle
+|Aie confiance|Le Livre de la jungle
 |Comme un homme|Mulan
 |Réflexion|Mulan
+|Une fille à aimer|Mulan
 |L'air du vent|Pocahontas
+|Au détour du chemin|Pocahontas
+|Des sauvages|Pocahontas
 |De zéro en héros|Hercule
 |Je n'dirai pas|Hercule
 |Les cloches de Notre-Dame|Le Bossu de Notre-Dame
 |Rien qu'un jour|Le Bossu de Notre-Dame
+|Infernale|Le Bossu de Notre-Dame
+Phil Collins|Toujours dans mon cœur|Tarzan
+Phil Collins|Deux mondes|Tarzan
+Phil Collins|Enfant de l'homme|Tarzan
+Phil Collins|Je veux savoir|Tarzan
+Phil Collins|Bienvenue|Frère des ours
 |Je suis ton ami|Toy Story
+|Quand elle m'aimait|Toy Story 2
 |J'ai un rêve|Raiponce
 |Où est la vraie vie|Raiponce
 |Enfin je vois la lumière|Raiponce
 |Le bleu lumière|Vaiana
 |Pas de quoi|Vaiana
+|L'explorateur|Vaiana
+|Bling-bling|Vaiana
 |Ne parlons pas de Bruno|Encanto
 |Sous pression|Encanto
+|La famille Madrigal|Encanto
 |Un poco loco|Coco
 |Ne m'oublie pas|Coco
 |Bibbidi-Bobbidi-Boo|Cendrillon
+|Tendre rêve|Cendrillon
 |Un jour mon prince viendra|Blanche-Neige et les Sept Nains
 |Siffler en travaillant|Blanche-Neige et les Sept Nains
 |Heigh-Ho|Blanche-Neige et les Sept Nains
 |Tout le monde veut devenir un cat|Les Aristochats
+|Gammes et arpèges|Les Aristochats
 |Supercalifragilisticexpialidocious|Mary Poppins
 |Chem Cheminée|Mary Poppins
 |Un morceau de sucre|Mary Poppins
 |Quand on prie la bonne étoile|Pinocchio
+|Tu t'envoles|Peter Pan
+|J'en ai rêvé|La Belle au bois dormant
+|Cruella d'Enfer|Les 101 Dalmatiens
+|Au bout du rêve|La Princesse et la Grenouille
+|Higitus Figitus|Merlin l'enchanteur
 Camille|Le festin|Ratatouille
-Idina Menzel|Let It Go|La Reine des neiges
-Kristen Bell|Do You Want to Build a Snowman?|La Reine des neiges
-Idina Menzel|Into the Unknown|La Reine des neiges 2
-Auliʻi Cravalho|How Far I'll Go|Vaiana
-Dwayne Johnson|You're Welcome|Vaiana
-Jemaine Clement|Shiny|Vaiana
-Carolina Gaitán|We Don't Talk About Bruno|Encanto
-Jessica Darrow|Surface Pressure|Encanto
-Sebastián Yatra|Dos Oruguitas|Encanto
-Mandy Moore|I See the Light|Raiponce
-Mandy Moore|When Will My Life Begin|Raiponce
-Phil Collins|You'll Be in My Heart|Tarzan
-Phil Collins|Two Worlds|Tarzan
-Phil Collins|Son of Man|Tarzan
-Elton John|Can You Feel the Love Tonight|Le Roi lion
-Elton John|Circle of Life|Le Roi lion
-Jason Weaver|I Just Can't Wait to Be King|Le Roi lion
-Peabo Bryson|A Whole New World|Aladdin
-Robin Williams|Friend Like Me|Aladdin
-Samuel E. Wright|Under the Sea|La Petite Sirène
-Jodi Benson|Part of Your World|La Petite Sirène
-Angela Lansbury|Beauty and the Beast|La Belle et la Bête
-Lea Salonga|Reflection|Mulan
-Christina Aguilera|Reflection|Mulan
-Donny Osmond|I'll Make a Man Out of You|Mulan
-Judy Kuhn|Colors of the Wind|Pocahontas
-Susan Egan|I Won't Say (I'm in Love)|Hercule
-Randy Newman|You've Got a Friend in Me|Toy Story
-Randy Newman|We Belong Together|Toy Story 3
-Phil Harris|The Bare Necessities|Le Livre de la jungle
-Louis Prima|I Wan'na Be Like You|Le Livre de la jungle
-Julie Andrews|A Spoonful of Sugar|Mary Poppins
-Dick Van Dyke|Chim Chim Cher-ee|Mary Poppins
-Cliff Edwards|When You Wish Upon a Star|Pinocchio
-Lana Del Rey|Once Upon a Dream|Maléfique
-Rascal Flatts|Life Is a Highway|Cars
-Sheryl Crow|Real Gone|Cars
-Billy Crystal|If I Didn't Have You|Monstres et Cie
 Michael Giacchino|Married Life|Là-haut
-Shakira|Try Everything|Zootopie
-Owl City|When Can I See You Again?|Les Mondes de Ralph
-Julie Fowlis|Touch the Sky|Rebelle
-Anika Noni Rose|Almost There|La Princesse et la Grenouille
-Roger Miller|Oo-De-Lally|Robin des Bois
-Miguel|Remember Me|Coco
-High School Musical Cast|We're All in This Together|High School Musical
-High School Musical Cast|Breaking Free|High School Musical
-Demi Lovato|This Is Me|Camp Rock
-Idina Menzel|Show Yourself|La Reine des neiges 2
-Lillias White|Zero to Hero|Hercule
-Phil Collins|Strangers Like Me|Tarzan
-Phil Collins|On My Way|Frère des ours
-Phil Collins|Look Through My Eyes|Frère des ours
-Tina Turner|Great Spirits|Frère des ours
-Jeremy Irons|Be Prepared|Le Roi lion
-Tony Jay|Hellfire|Le Bossu de Notre-Dame
-Tom Hulce|Out There|Le Bossu de Notre-Dame
-Pat Carroll|Poor Unfortunate Souls|La Petite Sirène
-Brad Kane|One Jump Ahead|Aladdin
-Donna Murphy|Mother Knows Best|Raiponce
-Jonathan Groff|Reindeer(s) Are Better Than People|La Reine des neiges
-Josh Gad|In Summer|La Reine des neiges
-Kristen Bell|For the First Time in Forever|La Reine des neiges
-Kristen Bell|Love Is an Open Door|La Reine des neiges
-Josh Gad|When I Am Older|La Reine des neiges 2
-Jonathan Groff|Lost in the Woods|La Reine des neiges 2
-Kristen Bell|The Next Right Thing|La Reine des neiges 2
-Lin-Manuel Miranda|We Know the Way|Vaiana
-Christopher Jackson|Where You Are|Vaiana
-Stephanie Beatriz|The Family Madrigal|Encanto
-Diane Guerrero|What Else Can I Do?|Encanto
-Stephanie Beatriz|Waiting on a Miracle|Encanto
-Ariana DeBose|This Wish|Wish
-Sarah McLachlan|When She Loved Me|Toy Story 2
-Randy Newman|Strange Things|Toy Story
-Randy Newman|Our Town|Cars
 Michael Giacchino|The Incredits|Les Indestructibles
 Michael Giacchino|Bundle of Joy|Vice-versa
 Thomas Newman|Define Dancing|WALL·E
-Peter Gabriel|Down to Earth|WALL·E
 Thomas Newman|Nemo Egg (Main Title)|Le Monde de Nemo
-Mark Keali'i Ho'omalu|He Mele No Lilo|Lilo & Stitch
-Dr. John|Down in New Orleans|La Princesse et la Grenouille
-Keith David|Friends on the Other Side|La Princesse et la Grenouille
-Tom Jones|Perfect World|Kuzco
-Fall Out Boy|Immortals|Les Nouveaux Héros
-Miley Cyrus|I Thought I Lost You|Volt
-Peggy Lee|He's a Tramp|La Belle et le Clochard
-Nancy Adams|Love|Robin des Bois
-Bill Lee|Cruella De Vil|Les 101 Dalmatiens
-Naomi Scott|Speechless|Aladdin (2019)
-Beyoncé|Spirit|Le Roi lion (2019)
-Emily Blunt|The Place Where Lost Things Go|Le Retour de Mary Poppins
-Amy Adams|Happy Working Song|Il était une fois
 ` },
 { id: 'jv', name: 'Jeux vidéo', list: `
 Toby Fox|Megalovania|Undertale
