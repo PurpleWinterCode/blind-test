@@ -226,11 +226,16 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
     <p class="muted">Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil ».<br>iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil ».</p>
     <button id="install" style="display:none" class="pri">Installer</button>
   </div>
+  <div class="set"><h2>Titres introuvables</h2>
+    <p class="muted">Ceux du dernier import de chaque catégorie. Copie la liste et envoie-la pour corriger les catégories.</p>
+    <div id="missed"></div>
+    <button id="copyMissed" style="width:100%;margin-top:8px">Copier la liste</button>
+  </div>
   <div class="set"><h2>Données</h2>
     <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
     <button class="danger" id="wipe">Vider la bibliothèque</button>
   </div>
-  <p class="muted">Extraits et données fournis par Deezer.<br>Version 21</p>
+  <p class="muted">Extraits et données fournis par Deezer.<br>Version 22</p>
 </section>
 </main>
 
@@ -366,6 +371,20 @@ function dz(path, params = {}) {
     document.head.appendChild(s);
   });
 }
+// Deezer : 50 requêtes / 5 s max. On espace les appels et on réessaie en cas de quota dépassé ou de coupure.
+let lastCall = 0;
+async function dzr(path, params = {}, tries = 4) {
+  for (let i = 0; ; i++) {
+    const gap = 130 - (Date.now() - lastCall); if (gap > 0) await new Promise(r => setTimeout(r, gap));
+    lastCall = Date.now();
+    try { return await dz(path, params); }
+    catch (e) {
+      const retry = /quota|limit|timeout|network/i.test(e.message) && i < tries;
+      if (!retry) throw e;
+      await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+}
 const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', albumId: t.album?.id || 0, rank: t.rank ?? null, cover: t.album?.cover_medium || '', start: 0 });
 
 /* ---------- État ---------- */
@@ -426,6 +445,7 @@ function show(v) {
   if (v === 'lib') renderLib(true);
   if (v === 'game') renderSetup();
   if (v === 'add') renderCats();
+  if (v === 'set') renderMissed();
   if (v !== 'add') stopPreview();
   syncIngame();
   window.scrollTo(0, 0);
@@ -548,7 +568,15 @@ function pick(list, title, artist, lang) {
     if (a === nt || b === nt || a.startsWith(nt) || (b.length > 3 && nt.startsWith(b))) return true;
     return !na && nt.length >= 5 && a.includes(nt); // titres de génériques : « Olive et Tom (générique TV) »…
   };
-  const artOk = t => { const x = N(t.artist?.name); return !na || x.includes(na) || na.includes(x); };
+  const sq = x => x.replace(/ /g, '');
+  const artOk = t => {
+    if (!na) return true;
+    const x = N(t.artist?.name);
+    if (!x) return false;
+    if (sq(x).includes(sq(na)) || sq(na).includes(sq(x))) return true; // « Ikimonogakari » = « Ikimono-gakari »
+    const tok = na.split(' ').filter(w => w.length >= 4 && !['the', 'and', 'les', 'feat'].includes(w));
+    return tok.length > 0 && tok.some(w => x.split(' ').includes(w)); // « Phil Collins » dans « Phil Collins & Glenn Close »
+  };
   const exact = t => N(t.title) === nt || N(t.title_short) === nt;
   let cand = ok;
   if (lang === 'fr') {
@@ -559,7 +587,12 @@ function pick(list, title, artist, lang) {
     cand = ok.filter(t => !VO.test(txt(t)) || VF.test(txt(t)));
     cand.sort((a, b) => VF.test(txt(b)) - VF.test(txt(a)));
   }
-  return cand.find(t => exact(t) && artOk(t)) || cand.find(t => titleOk(t) && artOk(t)) || null;
+  const hit = cand.find(t => exact(t) && artOk(t)) || cand.find(t => titleOk(t) && artOk(t));
+  if (hit) return hit;
+  // titre japonais écrit en kanji/kana sur Deezer : on accepte le 1er résultat du bon artiste
+  const latin = x => /[a-z]/i.test(x || '');
+  if (na && /[a-z]/.test(nt)) { const j = cand.find(t => artOk(t) && !latin(t.title)); if (j) return j; }
+  return null;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let importing = null;
@@ -580,7 +613,9 @@ function card(c, mine) {
   const approx = entries(c).reduce((n, e) => n + (e.k === 'artist' ? e.n : e.k === 'list' ? 50 : 1), 0);
   const busy = importing?.id === c.id;
   const sub = busy ? `Import… ${importing.done} / ${total}` : have ? `${have} morceaux · ${mine ? 'Modifier' : 'Mettre à jour'}` : mine ? `${total} ligne${total > 1 ? 's' : ''} · Modifier` : `≈ ${approx} titres`;
-  return `<button data-${mine ? 'my' : 'cat'}="${c.id}" class="${busy ? 'busy' : have ? 'done' : ''}">${esc(c.name)}<small>${sub}</small></button>`;
+  const nm = (load('bt.missed', {})[c.id] || []).length;
+  const sub2 = !busy && nm ? ` · ${nm} introuvable${nm > 1 ? 's' : ''}` : '';
+  return `<button data-${mine ? 'my' : 'cat'}="${c.id}" class="${busy ? 'busy' : have ? 'done' : ''}">${esc(c.name)}<small>${sub}${sub2}</small></button>`;
 }
 function renderCats() {
   $('cats').innerHTML = CATS.map(c => card(c, false)).join('');
@@ -617,9 +652,10 @@ async function importCat(id, quiet) {
   const list = entries(c);
   importing = { id, done: 0 }; renderCats();
   let added = 0, missed = [];
-  const keep = (hit, work) => {
+  const keep = (hit, work, title) => {
     let t = byId(hit.id);
     if (!t) { t = toTrack(hit); lib.push(t); added++; }
+    if (title && !/[a-z]/i.test(t.title)) t.title = title; // titre en kanji : on garde le titre lisible de la liste
     if (t.rank == null && hit.rank != null) t.rank = hit.rank;
     t.cats = [...new Set([...(t.cats || []), id])];
     if (work && !t.work) t.work = work;
@@ -629,16 +665,16 @@ async function importCat(id, quiet) {
     if (stopAll) break;
     try {
       if (e.k === 'artist') {
-        const r = await dz('/search/artist', { q: e.name, limit: 5 });
+        const r = await dzr('/search/artist', { q: e.name, limit: 10 });
         // nom exact obligatoire (évite de prendre un autre artiste), le plus suivi en cas d'homonymes
         const a = (r.data || []).filter(x => N(x.name) === N(e.name)).sort((x, y) => (y.nb_fan || 0) - (x.nb_fan || 0))[0];
-        if (!a) { missed.push(e.name); }
+        if (!a) { missed.push('@' + e.name + ' (artiste introuvable)'); }
         else {
           await wait(150);
-          const top = await dz(`/artist/${a.id}/top`, { limit: e.n || 30 });
+          const top = await dzr(`/artist/${a.id}/top`, { limit: e.n || 30 });
           const ok = (top.data || []).filter(usable);
           ok.forEach(t => keep(t, ''));
-          if (!ok.length) missed.push(e.name);
+          if (!ok.length) missed.push('@' + e.name + ' (aucun extrait)');
         }
       } else if (e.k === 'list') {
         let data;
@@ -647,16 +683,23 @@ async function importCat(id, quiet) {
         data.filter(usable).forEach(t => keep(t, ''));
       } else {
         const { artist, title, work } = e;
-        let d = await dz('/search', { q: `${artist} ${title} ${artist ? '' : c.hint || ''} ${c.lang === 'fr' && !artist ? 'français' : ''}`.replace(/\s+/g, ' ').trim(), limit: 25 });
-        let hit = pick(d.data, title, artist, c.lang);
-        if (!hit) { await wait(150); d = await dz('/search', { q: `track:"${title}"` + (artist ? ` artist:"${artist}"` : ''), limit: 15 }); hit = pick(d.data, title, artist, c.lang); }
-        if (hit) keep(hit, work); else missed.push(title);
+        const qs = artist
+          ? [`${artist} ${title}`, `artist:"${artist}" track:"${title}"`, title]
+          : [title, `track:"${title}"`, c.hint ? `${title} ${c.hint}` : null, work && work !== title ? `${title} ${work}` : null].filter(Boolean);
+        let hit = null;
+        for (const q of qs) {
+          const d = await dzr('/search', { q, limit: 25 });
+          hit = pick(d.data, title, artist, c.lang);
+          if (hit) break;
+        }
+        if (hit) keep(hit, work, title); else missed.push(artist ? artist + ' - ' + title : title);
       }
-    } catch (err) { if (err.message === 'offline') break; missed.push(e.title || e.name || 'lien'); }
+    } catch (err) { if (err.message === 'offline') break; missed.push((e.title || e.name || 'lien') + ' (erreur : ' + err.message + ')'); }
     importing.done++; renderCats();
     await wait(150);
   }
-  saveLib(); importing = null; renderCats(); if (!allRun) fillGenres();
+  const miss = load('bt.missed', {}); miss[id] = missed; save('bt.missed', miss);
+  saveLib(); importing = null; renderCats(); renderMissed(); if (!allRun) fillGenres();
   if (!quiet) toast(`${c.name} : ${added} ajoutés` + (missed.length ? `, ${missed.length} introuvables` : ''));
 }
 // Migrations ponctuelles de la bibliothèque déjà importée.
@@ -1101,6 +1144,21 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Réglages ---------- */
+function missedText() {
+  const miss = load('bt.missed', {});
+  return Object.entries(miss).filter(([, l]) => l.length).map(([id, l]) => `${catName(id)} (${l.length})\n` + l.map(x => '- ' + x).join('\n')).join('\n\n');
+}
+function renderMissed() {
+  const miss = load('bt.missed', {});
+  const rows = Object.entries(miss).filter(([, l]) => l.length);
+  $('missed').innerHTML = rows.length
+    ? rows.map(([id, l]) => `<details style="margin:6px 0"><summary><b>${esc(catName(id))}</b> : ${l.length}</summary><div class="muted" style="margin-top:4px">${l.map(esc).join('<br>')}</div></details>`).join('')
+    : '<p class="muted">Aucun pour l\'instant.</p>';
+  $('copyMissed').style.display = rows.length ? '' : 'none';
+}
+$('copyMissed').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(missedText()); toast('Liste copiée'); } catch { toast('Copie impossible'); }
+});
 $('wipe').addEventListener('click', async () => {
   if (!lib.length) return toast('La bibliothèque est déjà vide');
   if (!(await ask('Vider la bibliothèque ?', `${lib.length} morceaux et leurs réglages seront supprimés de ce téléphone.`, 'Vider'))) return;
