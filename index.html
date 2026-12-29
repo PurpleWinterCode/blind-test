@@ -235,7 +235,7 @@ textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--l
     <p class="muted">La bibliothèque est enregistrée sur ce téléphone uniquement.</p>
     <button class="danger" id="wipe">Vider la bibliothèque</button>
   </div>
-  <p class="muted">Extraits et données fournis par Deezer.<br>Version 22</p>
+  <p class="muted">Extraits et données fournis par Deezer.<br>Version 23</p>
 </section>
 </main>
 
@@ -384,6 +384,18 @@ async function dzr(path, params = {}, tries = 4) {
       await new Promise(r => setTimeout(r, 1500 * (i + 1)));
     }
   }
+}
+// Artistes invités (featuring) : ceux de la fiche Deezer autres que l'artiste principal, et pas déjà cités dans le titre.
+const featsOf = d => (d.contributors || []).map(c => c.name).filter(Boolean);
+function setFeats(t, d) {
+  if (!d || !Array.isArray(d.contributors)) return false;
+  const main = N(t.artist);
+  t.feats = [...new Set(featsOf(d))].filter(n => N(n) !== main && !main.includes(N(n)));
+  return true;
+}
+function artistLine(t) {
+  const f = (t.feats || []).filter(n => !N(t.title).includes(N(n)));
+  return f.length ? `${t.artist} feat. ${f.join(', ')}` : t.artist;
 }
 const toTrack = t => ({ id: t.id, title: t.title, artist: t.artist?.name || '', album: t.album?.title || '', albumId: t.album?.id || 0, rank: t.rank ?? null, cover: t.album?.cover_medium || '', start: 0 });
 
@@ -791,7 +803,7 @@ const PAGE = 40;
 function renderLib(reset) {
   if (reset) {
     const f = $('libFilter').value.trim().toLowerCase();
-    libRows = lib.filter(t => !f || (t.title + ' ' + t.artist + ' ' + (t.work || '') + ' ' + (t.cats || []).map(catName).join(' ')).toLowerCase().includes(f)).reverse();
+    libRows = lib.filter(t => !f || (t.title + ' ' + t.artist + ' ' + (t.feats || []).join(' ') + ' ' + (t.work || '') + ' ' + (t.cats || []).map(catName).join(' ')).toLowerCase().includes(f)).reverse();
     libShown = 0; $('libList').innerHTML = '';
     if (!libRows.length) { $('libList').innerHTML = `<div class="empty">${lib.length ? 'Aucun morceau ne correspond.' : 'Bibliothèque vide. Va dans « Ajouter » pour chercher des musiques.'}</div>`; return; }
   }
@@ -800,7 +812,7 @@ function renderLib(reset) {
   $('libList').insertAdjacentHTML('beforeend', part.map(t => `
     <div class="row" data-id="${t.id}">
       ${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
-      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}${t.work ? ' · ' + esc(t.work) : ''}</div>${(t.cats || []).length ? `<span class="tag" style="color:var(--mute)">${esc(t.cats.map(catName).join(', '))}</span> ` : ''}${t.start ? `<span class="tag">Début à ${fmt(t.start)}</span>` : ''}</div>
+      <div class="txt"><div class="t">${esc(t.title)}</div><div class="a">${esc(artistLine(t))}${t.work ? ' · ' + esc(t.work) : ''}</div>${(t.cats || []).length ? `<span class="tag" style="color:var(--mute)">${esc(t.cats.map(catName).join(', '))}</span> ` : ''}${t.start ? `<span class="tag">Début à ${fmt(t.start)}</span>` : ''}</div>
       <button data-tc="${t.id}" aria-label="Régler le début">⏱</button>
     </div>`).join(''));
 }
@@ -973,12 +985,12 @@ function fillGenres() {
   if (genreRun || !navigator.onLine) return genreRun;
   genreRun = (async () => {
     for (;;) {
-      const t = lib.find(x => !x._gTried && ((needsGenre(x) && !x.genre && !x.noGenre) || x.rank == null));
+      const t = lib.find(x => !x._gTried && ((needsGenre(x) && !x.genre && !x.noGenre) || x.rank == null || x.feats === undefined));
       if (!t || !navigator.onLine) break;
       t._gTried = true;
       let albumId = t.albumId;
       try {
-        if (!albumId || t.rank == null) { const d = await dz('/track/' + t.id); albumId = t.albumId = d.album?.id || 0; t.rank = d.rank ?? 0; await wait(120); }
+        if (!albumId || t.rank == null || t.feats === undefined) { const d = await dzr('/track/' + t.id); albumId = t.albumId = d.album?.id || 0; t.rank = d.rank ?? 0; if (!setFeats(t, d)) t.feats = []; }
       } catch { continue; }
       if (needsGenre(t) && !t.genre && !t.noGenre) { const r = await ensureGenre(t, albumId); if (r === 'none') t.noGenre = true; await wait(120); }
     }
@@ -1012,7 +1024,9 @@ async function prep(audio, track, g) {
   if (g !== gen) return false;
   if (!d.preview) throw new Error('nopreview');
   audio.pause(); audio.src = d.preview; audio.dataset.id = track.id; audio.load();
-  if (track.rank == null && d.rank != null) { track.rank = d.rank; saveLib(); }
+  if (track.rank == null && d.rank != null) track.rank = d.rank;
+  if (track.feats === undefined) setFeats(track, d);
+  saveLib();
   if (needsGenre(track) && !track.genre) ensureGenre(track, d.album?.id).then(() => { if (game && curTrack()?.id === track.id) paintHidden(); });
   return true;
 }
@@ -1066,7 +1080,7 @@ function renderPlay() {
   if (answer) $('ring').style.strokeDashoffset = 0;
   if (game.revealed) {
     $('disc').innerHTML = t.cover ? `<img src="${esc(t.cover)}" alt="">` : `<span class="th">${esc(t.work || t.title)}</span>`;
-    $('info').innerHTML = `<div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div>${t.work && N(t.work) !== N(t.title) ? `<div class="w">${esc(t.work)}</div>` : ''}`;
+    $('info').innerHTML = `<div class="t">${esc(t.title)}</div><div class="a">${esc(artistLine(t))}</div>${t.work && N(t.work) !== N(t.title) ? `<div class="w">${esc(t.work)}</div>` : ''}`;
   } else {
     const th = themeOf(t);
     $('disc').innerHTML = th ? `<span class="th">${esc(th)}</span>` : '<span class="q">?</span>';
@@ -1082,7 +1096,7 @@ function media() {
   if (!('mediaSession' in navigator)) return;
   const t = curTrack();
   navigator.mediaSession.metadata = new MediaMetadata(game.revealed
-    ? { title: t.title, artist: t.artist, album: t.work || t.album, artwork: [{ src: t.cover, sizes: '250x250' }] }
+    ? { title: t.title, artist: artistLine(t), album: t.work || t.album, artwork: [{ src: t.cover, sizes: '250x250' }] }
     : { title: `Morceau ${game.i + 1} / ${game.queue.length}`, artist: 'Blind Test' });
 }
 if ('mediaSession' in navigator) {
@@ -1101,7 +1115,7 @@ function finish() {
   game.done = true; saveGame();
   $('play').classList.remove('on'); $('setup').style.display = 'none'; $('end').classList.add('on'); syncIngame();
   $('recap').innerHTML = game.queue.map(byId).filter(Boolean).map((t, k) => `
-    <div class="row">${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}<div class="txt"><div class="t">${k + 1}. ${esc(t.title)}</div><div class="a">${esc(t.artist)}${t.work ? ' · ' + esc(t.work) : ''}</div></div></div>`).join('');
+    <div class="row">${t.cover ? `<img src="${esc(t.cover)}" alt="" loading="lazy">` : '<div class="ph"></div>'}<div class="txt"><div class="t">${k + 1}. ${esc(t.title)}</div><div class="a">${esc(artistLine(t))}${t.work ? ' · ' + esc(t.work) : ''}</div></div></div>`).join('');
 }
 $('go').addEventListener('click', startGame);
 $('pp').addEventListener('click', () => {
@@ -1124,7 +1138,7 @@ $('full').addEventListener('click', () => {
   const t = curTrack(); if (!t) return;
   cur.pause();
   if (!answer) $('time').textContent = 'En pause : Lecture pour continuer';
-  $('fullT').textContent = t.title + ' — ' + t.artist;
+  $('fullT').textContent = t.title + ' — ' + artistLine(t);
   $('fullDz').href = 'https://www.deezer.com/track/' + encodeURIComponent(t.id);
   $('fullYt').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t.artist + ' ' + t.title);
   $('fullBg').classList.add('on');
