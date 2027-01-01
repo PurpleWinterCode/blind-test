@@ -1,4 +1,5 @@
-// Catégories prêtes à importer. Une ligne = "Artiste|Titre|Œuvre" (l'œuvre est facultative).
+// Catégories prêtes à importer. Une ligne = "Artiste|Titre|Œuvre|Titre alternatif" (œuvre et titre alternatif facultatifs).
+// Artiste vide : le morceau n'est retenu que si son album l'identifie (générique TV, ou album de l'œuvre pour Disney).
 // Artiste vide = recherche par titre seul (avec l'indice "hint" de la catégorie).
 // Les titres sont recherchés sur Deezer au moment de l'import ; ceux sans extrait sont ignorés.
 window.BT_CATS = [
@@ -96,7 +97,7 @@ AC/DC|Back in Black
 Scorpions|Still Loving You
 Desireless|Voyage voyage
 Indochine|L'aventurier
-Indochine|3e sexe
+Indochine|3ème sexe
 Jean-Jacques Goldman|Encore un matin
 Jean-Jacques Goldman|Je te donne
 Daniel Balavoine|L'Aziza
@@ -120,7 +121,6 @@ Vanessa Paradis|Joe le taxi
 Johnny Hallyday|Quelque chose de Tennessee
 Michel Sardou|Être une femme
 Kaoma|Lambada
-Lio|Banana Split
 The Human League|Don't You Want Me
 Simple Minds|Alive and Kicking
 Talk Talk|It's My Life
@@ -177,7 +177,6 @@ Caroline Loeb|C'est la ouate
 Cookie Dingler|Femme libérée
 Elli et Jacno|Main dans la main
 Stephan Eicher|Combien de temps
-Jean-Patrick Capdevielle|Quand t'es dans le désert
 Mylène Farmer|Tristana
 Rose Laurens|Africa
 ` },
@@ -274,7 +273,6 @@ Zebda|Tomber la chemise
 Alain Souchon|Foule sentimentale
 Florent Pagny|Savoir aimer
 Lara Fabian|Je t'aime
-Patricia Kaas|Mon mec à moi
 Worlds Apart|Je te donne
 2Be3|Partir un jour
 G Squad|Raconte-moi
@@ -603,9 +601,9 @@ Zaz|Je veux
 Zaz|On ira
 Kendji Girac|Andalouse
 Kendji Girac|Color Gitano
-Maître Gims|Bella
-Maître Gims|Est-ce que tu m'aimes ?
-Maître Gims|J'me tire
+GIMS|Bella
+GIMS|Est-ce que tu m'aimes ?
+GIMS|J'me tire
 Black M|Sur ma route
 Louane|Avenir
 Louane|Jour 1
@@ -621,7 +619,6 @@ Dadju|Reine
 Aya Nakamura|Djadja
 Clara Luciani|La grenade
 Two Door Cinema Club|What You Know
-The xx|Intro
 Bastille|Pompeii
 alt-J|Breezeblocks
 Tame Impala|The Less I Know the Better
@@ -632,7 +629,6 @@ Rag'n'Bone Man|Human
 James Bay|Hold Back the River
 Passenger|Let Her Go
 Milky Chance|Stolen Dance
-Asaf Avidan|Reckoning Song
 Klingande|Jubel
 Lykke Li|I Follow Rivers
 Woodkid|Run Boy Run
@@ -667,7 +663,6 @@ Jeanne Added|A War Is Coming
 Hoshi|Ta marinière
 Gauvain Sers|Pourvu
 Brigitte|À bouche que veux-tu
-Cœur de pirate|Comme des enfants
 ` },
 { id: 'fr', name: 'Chanson française', list: `
 Édith Piaf|La vie en rose
@@ -775,7 +770,6 @@ Patrick Sébastien|Les sardines
 @Léo Ferré #12
 @Boris Vian #10
 @Serge Reggiani #12
-@Juliette Gréco #10
 @Bourvil #10
 @Georges Moustaki #10
 @Gilbert Bécaud #12
@@ -786,7 +780,6 @@ Patrick Sébastien|Les sardines
 @Benjamin Biolay #10
 @Dominique A #10
 @Thomas Fersen #10
-@Juliette #10
 @Arthur H #10
 @CharlElie Couture #8
 @William Sheller #12
@@ -795,7 +788,6 @@ Patrick Sébastien|Les sardines
 @Jacques Higelin #12
 @Claude Nougaro #12
 @Nino Ferrer #12
-@Christophe #12
 @Maxime Le Forestier #12
 @Julien Clerc #12
 @Véronique Sanson #12
@@ -809,7 +801,6 @@ Patrick Sébastien|Les sardines
 @Jacques Brel #12
 @Édith Piaf #12
 @Henri Salvador #10
-@Camille #10
 @Vincent Delerm #8
 ` },
 { id: 'rapfr', name: 'Rap & urbain français', list: `
@@ -908,7 +899,7 @@ Kamini|Marly-Gomont
 Sefyu|En noir et blanc
 Aya Nakamura|Pookie
 Aya Nakamura|Copines
-Maître Gims|Sapés comme jamais
+GIMS|Sapés comme jamais
 Dadju|Jaloux
 Naza|Joli bébé
 Tayc|N'y pense plus
@@ -918,7 +909,6 @@ KeBlack|Bazardée
 @Suprême NTM #12
 @MC Solaar #12
 @Oxmo Puccino #12
-@Lunatic #8
 @Booba #12
 @Rohff #12
 @La Fouine #10
@@ -939,7 +929,6 @@ KeBlack|Bazardée
 @Alpha Wann #10
 @Freeze Corleone #10
 @Laylow #10
-@Hamza #10
 @Josman #10
 @Dinos #10
 @Vald #12
@@ -955,130 +944,129 @@ KeBlack|Bazardée
 @113 #10
 @Gims #12
 ` },
-{ id: 'anime', name: 'Animes', hint: 'générique', list: `
-LiSA|Gurenge|Demon Slayer
-LiSA|Homura|Demon Slayer : Le train de l'infini
+{ id: 'anime', name: 'Animes', ctx: 'tv', hint: 'générique', list: `
+LiSA|Gurenge|Demon Slayer|紅蓮華
+LiSA|Homura|Demon Slayer : Le train de l'infini|炎
 LiSA|crossing field|Sword Art Online
 LiSA|ADAMAS|Sword Art Online: Alicization
-Aimer|Zankyosanka|Demon Slayer
+Aimer|Zankyosanka|Demon Slayer|残響散歌
 Aimer|Brave Shine|Fate/stay night: Unlimited Blade Works
 TK from Ling tosite sigure|unravel|Tokyo Ghoul
-amazarashi|Kisetsu wa Tsugitsugi Shindeiku|Tokyo Ghoul √A
+amazarashi|Kisetsu wa Tsugitsugi Shindeiku|Tokyo Ghoul √A|季節は次々死んでいく
 Cö shu Nie|asphyxia|Tokyo Ghoul:re
-Yoko Takahashi|A Cruel Angel's Thesis|Neon Genesis Evangelion
+Yoko Takahashi|A Cruel Angel's Thesis|Neon Genesis Evangelion|残酷な天使のテーゼ
 Hikaru Utada|One Last Kiss|Evangelion 3.0+1.0
 Hikaru Utada|Beautiful World|Evangelion 1.0
-Hikaru Utada|Sakura Nagashi|Evangelion 3.0
-Ikimonogakari|Blue Bird|Naruto Shippuden
-Ikimonogakari|Hotaru no Hikari|Naruto Shippuden
-KANA-BOON|Silhouette|Naruto Shippuden
+Hikaru Utada|Sakura Nagashi|Evangelion 3.0|桜流し
+Ikimonogakari|Blue Bird|Naruto Shippuden|ブルーバード
+Ikimonogakari|Hotaru no Hikari|Naruto Shippuden|ホタルノヒカリ
+KANA-BOON|Silhouette|Naruto Shippuden|シルエット
 FLOW|Sign|Naruto Shippuden
 FLOW|GO!!!|Naruto
 NICO Touches the Walls|Diver|Naruto Shippuden
-ASIAN KUNG-FU GENERATION|Haruka Kanata|Naruto
-Little by Little|Kanashimi wo Yasashisa ni|Naruto
-Linked Horizon|Guren no Yumiya|L'Attaque des Titans
-Linked Horizon|Shinzou wo Sasageyo!|L'Attaque des Titans
-Linked Horizon|Jiyuu no Tsubasa|L'Attaque des Titans
+ASIAN KUNG-FU GENERATION|Haruka Kanata|Naruto|遥か彼方
+Little by Little|Kanashimi wo Yasashisa ni|Naruto|悲しみをやさしさに
+Linked Horizon|Guren no Yumiya|L'Attaque des Titans|紅蓮の弓矢
+Linked Horizon|Shinzou wo Sasageyo!|L'Attaque des Titans|心臓を捧げよ
+Linked Horizon|Jiyuu no Tsubasa|L'Attaque des Titans|自由の翼
 SiM|The Rumbling|L'Attaque des Titans
 Shinsei Kamattechan|My War|L'Attaque des Titans
 Hiroyuki Sawano|Bauklötze|L'Attaque des Titans
 YUI|Again|Fullmetal Alchemist: Brotherhood
-SID|Uso|Fullmetal Alchemist: Brotherhood
-Sukima Switch|Golden Time Lover|Fullmetal Alchemist: Brotherhood
+SID|Uso|Fullmetal Alchemist: Brotherhood|嘘
+Sukima Switch|Golden Time Lover|Fullmetal Alchemist: Brotherhood|ゴールデンタイムラバー
 L'Arc~en~Ciel|Ready Steady Go|Fullmetal Alchemist
 ASIAN KUNG-FU GENERATION|Rewrite|Fullmetal Alchemist
-Porno Graffitti|Melissa|Fullmetal Alchemist
-Nana Kitade|Kesenai Tsumi|Fullmetal Alchemist
-Eve|Kaikai Kitan|Jujutsu Kaisen
+Porno Graffitti|Melissa|Fullmetal Alchemist|メリッサ
+Nana Kitade|Kesenai Tsumi|Fullmetal Alchemist|消せない罪
+Eve|Kaikai Kitan|Jujutsu Kaisen|廻廻奇譚
 King Gnu|SPECIALZ|Jujutsu Kaisen
-King Gnu|Ichizu|Jujutsu Kaisen 0
+King Gnu|Ichizu|Jujutsu Kaisen 0|一途
 Who-ya Extended|VIVID VICE|Jujutsu Kaisen
 Hitsujibungaku|More Than Words|Jujutsu Kaisen
-YOASOBI|Idol|Oshi no Ko
-YOASOBI|Yuusha|Frieren
-YOASOBI|Kaibutsu|Beastars
-Hironobu Kageyama|Cha-La Head-Cha-La|Dragon Ball Z
+YOASOBI|Idol|Oshi no Ko|アイドル
+YOASOBI|Yuusha|Frieren|勇者
+YOASOBI|Kaibutsu|Beastars|怪物
+Hironobu Kageyama|Cha-La Head-Cha-La|Dragon Ball Z|CHA-LA HEAD-CHA-LA
 Hironobu Kageyama|We Gotta Power|Dragon Ball Z
-Hiroki Takahashi|Makafushigi Adventure!|Dragon Ball
-FIELD OF VIEW|Dan Dan Kokoro Hikareteku|Dragon Ball GT
+Hiroki Takahashi|Makafushigi Adventure!|Dragon Ball|摩訶不思議アドベンチャー
+FIELD OF VIEW|Dan Dan Kokoro Hikareteku|Dragon Ball GT|DAN DAN 心魅かれてく
 Hiroshi Kitadani|We Are!|One Piece
 Hiroshi Kitadani|We Go!|One Piece
 Hiroshi Kitadani|Over the Top|One Piece
 Bon-Bon Blanco|Bon Voyage!|One Piece
 TVXQ|Share the World|One Piece
 Ado|New Genesis|One Piece Film: Red
-Kenshi Yonezu|Peace Sign|My Hero Academia
+Kenshi Yonezu|Peace Sign|My Hero Academia|ピースサイン
 Porno Graffitti|The Day|My Hero Academia
 UVERworld|Odd Future|My Hero Academia
 Kenshi Yonezu|KICK BACK|Chainsaw Man
-Mrs. GREEN APPLE|Inferno|Fire Force
+Mrs. GREEN APPLE|Inferno|Fire Force|インフェルノ
 Creepy Nuts|Bling-Bang-Bang-Born|Mashle
 Seatbelts|Tank!|Cowboy Bebop
-JUDY AND MARY|Sobakasu|Kenshin le vagabond
+JUDY AND MARY|Sobakasu|Kenshin le vagabond|そばかす
 Kanako Itou|Hacking to the Gate|Steins;Gate
-Official HIGE DANdism|Mixed Nuts|Spy x Family
+Official HIGE DANdism|Mixed Nuts|Spy x Family|ミックスナッツ
 FLOW|COLORS|Code Geass
-Minami|Kawaki wo Ameku|Domestic Girlfriend
-SPYAIR|Imagination|Haikyu!!
-BURNOUT SYNDROMES|Hikariare|Haikyu!!
+Minami|Kawaki wo Ameku|Domestic Girlfriend|カワキヲアメク
+SPYAIR|Imagination|Haikyu!!|イマジネーション
+BURNOUT SYNDROMES|Hikariare|Haikyu!!|ヒカリアレ
 Kalafina|Magia|Puella Magi Madoka Magica
-ClariS|Connect|Puella Magi Madoka Magica
+ClariS|Connect|Puella Magi Madoka Magica|コネクト
 fripSide|only my railgun|A Certain Scientific Railgun
 GRANRODEO|Can Do|Kuroko's Basketball
 T.M.Revolution|Invoke|Mobile Suit Gundam SEED
 MAN WITH A MISSION|Raise Your Flag|Mobile Suit Gundam: Iron-Blooded Orphans
-ORANGE RANGE|Asterisk|Bleach
+ORANGE RANGE|Asterisk|Bleach|アスタリスク
 UVERworld|D-tecnoLife|Bleach
-HIGH and MIGHTY COLOR|Ichirin no Hana|Bleach
+HIGH and MIGHTY COLOR|Ichirin no Hana|Bleach|一輪の花
 YUI|Rolling Star|Bleach
-Survive Said The Prophet|Mukanjyo|Banana Fish
+Survive Said The Prophet|Mukanjyo|Banana Fish|ムカンジョウ
 Kevin Penkin|Hanezeve Caradhina|Made in Abyss
-Lia|Toki wo Kizamu Uta|Clannad After Story
+Lia|Toki wo Kizamu Uta|Clannad After Story|時を刻む唄
 supercell|My Dearest|Guilty Crown
 EGOIST|The Everlasting Guilty Crown|Guilty Crown
-Galileo Galilei|Aoi Shiori|AnoHana
+Galileo Galilei|Aoi Shiori|AnoHana|青い栞
 ASIAN KUNG-FU GENERATION|Re:Re:|Erased
-DOES|Donten|Gintama
-SPYAIR|Sakura Mitsutsuki|Gintama
-Shoko Nakagawa|Sorairo Days|Gurren Lagann
+DOES|Donten|Gintama|曇天
+SPYAIR|Sakura Mitsutsuki|Gintama|サクラミツツキ
+Shoko Nakagawa|Sorairo Days|Gurren Lagann|空色デイズ
 Megumi Hayashibara|Give a Reason|Slayers Next
-RADWIMPS|Zenzenzense|Your Name
-RADWIMPS|Sparkle|Your Name
-RADWIMPS|Grand Escape|Les Enfants du temps
+RADWIMPS|Zenzenzense|Your Name|前前前世
+RADWIMPS|Sparkle|Your Name|スパークル
+RADWIMPS|Grand Escape|Les Enfants du temps|グランドエスケープ
 Joe Hisaishi|Merry-Go-Round of Life|Le Château ambulant
 Joe Hisaishi|One Summer's Day|Le Voyage de Chihiro
-Joe Hisaishi|Princess Mononoke|Princesse Mononoké
+Joe Hisaishi|Princess Mononoke|Princesse Mononoké|もののけ姫
 Joe Hisaishi|The Path of the Wind|Mon voisin Totoro
-Azumi Inoue|Kimi wo Nosete|Le Château dans le ciel
-Azumi Inoue|Sanpo|Mon voisin Totoro
-Yumi Arai|Rouge no Dengon|Kiki la petite sorcière
-Yumi Arai|Yasashisa ni Tsutsumareta nara|Kiki la petite sorcière
-Hikaru Utada|Simple And Clean|Kingdom Hearts
+Azumi Inoue|Kimi wo Nosete|Le Château dans le ciel|君をのせて
+Azumi Inoue|Sanpo|Mon voisin Totoro|さんぽ
+Yumi Arai|Rouge no Dengon|Kiki la petite sorcière|ルージュの伝言
+Yumi Arai|Yasashisa ni Tsutsumareta nara|Kiki la petite sorcière|やさしさに包まれたなら
 Origa|Inner Universe|Ghost in the Shell: Stand Alone Complex
 Seatbelts|The Real Folk Blues|Cowboy Bebop
 Origa|Rise|Ghost in the Shell: S.A.C. 2nd GIG
 Mika Nakashima|Glamorous Sky|NANA
 Anna Tsuchiya|Rose|NANA
-Aqua Timez|Alones|Bleach
+Aqua Timez|Alones|Bleach|ALONES
 the pillows|Ride on Shooting Star|FLCL
 the pillows|Little Busters|FLCL
-Do As Infinity|Fukai Mori|InuYasha
+Do As Infinity|Fukai Mori|InuYasha|深い森
 V6|Change the World|InuYasha
 Every Little Thing|Grip!|InuYasha
 Tia|Deal with the Devil|Kakegurui
-Yousei Teikoku|Kuusou Mesorogiwi|Mirai Nikki
+Yousei Teikoku|Kuusou Mesorogiwi|Mirai Nikki|空想メソロギヰ
 Ling tosite sigure|Abnormalize|Psycho-Pass
-EGOIST|Namae no Nai Kaibutsu|Psycho-Pass
+EGOIST|Namae no Nai Kaibutsu|Psycho-Pass|名前のない怪物
 ZAQ|Sparkling Daydream|Chūnibyō
 May'n|Lion|Macross Frontier
 Yuki Kajiura|Swordland|Sword Art Online
 Kalafina|Oblivious|Kara no Kyōkai
 Aimer|Ref:rain|Koi wa Ameagari no You ni
 Aimer|Deep down|Chainsaw Man
-Vaundy|Todome no Ichigeki|Spy x Family
+Vaundy|Todome no Ichigeki|Spy x Family|トドメの一撃
 TOOBOE|Chainsaw Blood|Chainsaw Man
-Maximum the Hormone|Zetsubou Billy|Death Note
+Maximum the Hormone|Zetsubou Billy|Death Note|絶望ビリー
 NIGHTMARE|the WORLD|Death Note
 NIGHTMARE|Alumina|Death Note
 Hiroyuki Sawano|Vogel im Käfig|L'Attaque des Titans
@@ -1092,15 +1080,15 @@ Loren & Mash|Thanatos -If I Can't Be Yours-|The End of Evangelion
 Takayoshi Tanimoto|Dragon Soul|Dragon Ball Kai
 GENERATIONS from EXILE TRIBE|Hard Knock Days|One Piece
 D-51|Brand New World|One Piece
-Aya Hirano|Hare Hare Yukai|La Mélancolie de Haruhi Suzumiya
+Aya Hirano|Hare Hare Yukai|La Mélancolie de Haruhi Suzumiya|ハレ晴レユカイ
 Aya Hirano|God Knows...|La Mélancolie de Haruhi Suzumiya
 Hōkago Tea Time|Don't say "lazy"|K-On!
-Hōkago Tea Time|Cagayake! Girls|K-On!
+Hōkago Tea Time|Cagayake! Girls|K-On!|Cagayake!GIRLS
 μ's|Snow Halation|Love Live!
 Konomi Suzuki|This game|No Game No Life
 Konomi Suzuki|Redo|Re:Zero
 MYTH & ROID|Paradisus-Paradoxum|Re:Zero
-fhána|Aozora no Rhapsody|Miss Kobayashi's Dragon Maid
+fhána|Aozora no Rhapsody|Miss Kobayashi's Dragon Maid|青空のラプソディ
 Bernard Minet|Les Chevaliers du Zodiaque|Les Chevaliers du Zodiaque
 Bernard Minet|Dragon Ball Z|Dragon Ball Z
 Ariane|Dragon Ball|Dragon Ball
@@ -1142,8 +1130,7 @@ Claude Lombard|Les Mystérieuses Cités d'or|Les Mystérieuses Cités d'or
 |Inazuma Eleven|Inazuma Eleven
 |Shaman King|Shaman King
 ` },
-{ id: 'jeunesse', name: 'Génériques jeunesse', hint: 'générique', list: `
-Chantal Goya|Bécassine, c'est ma cousine
+{ id: 'jeunesse', name: 'Génériques jeunesse', ctx: 'tv', hint: 'générique', list: `
 |Il était une fois la vie|Il était une fois… la Vie
 |Il était une fois l'Homme|Il était une fois… l'Homme
 |Inspecteur Gadget|Inspecteur Gadget
@@ -1202,11 +1189,9 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Tintin|Les Aventures de Tintin
 |Spirou|Spirou
 |Les Visiteurs du mercredi|Les Visiteurs du mercredi
-|Pinocchio|Pinocchio
 |Les Fous du volant|Les Fous du volant
 |Tom-Tom et Nana|Tom-Tom et Nana
 |Les Animaux du Bois de Quat'sous|Les Animaux du Bois de Quat'sous
-|Le Petit Prince|Le Petit Prince
 |Dora l'exploratrice|Dora l'exploratrice
 |Cédric|Cédric
 |Fifi Brindacier|Fifi Brindacier
@@ -1238,7 +1223,7 @@ Chantal Goya|Bécassine, c'est ma cousine
 |Tom et Jerry|Tom et Jerry
 |Les Looney Tunes|Les Looney Tunes
 ` },
-{ id: 'series', name: 'Séries', hint: 'générique série', list: `
+{ id: 'series', name: 'Séries', ctx: 'tv', hint: 'générique série', list: `
 Ramin Djawadi|Game of Thrones|Game of Thrones
 The National|The Rains of Castamere|Game of Thrones
 Ramin Djawadi|House of the Dragon|House of the Dragon
@@ -1315,7 +1300,6 @@ Sylvester Levay|Airwolf Theme|Supercopter
 The Ventures|Hawaii Five-O|Hawaii police d'État
 Neal Hefti|Batman Theme|Batman (1966)
 Stromae|Ma Meilleure Ennemie|Arcane
-Woodkid|Goliath|Arcane
 |Kaamelott|Kaamelott
 |Scènes de ménages|Scènes de ménages
 |Un gars, une fille|Un gars, une fille
@@ -1380,6 +1364,7 @@ Mogwai|Hungry Face|Les Revenants
 |Zorro|Zorro
 |Amicalement vôtre|Amicalement vôtre
 |Les Brigades du Tigre|Les Brigades du Tigre
+Imagine Dragons|Enemy|Arcane
 ` },
 { id: 'films', name: 'Films', list: `
 Céline Dion|My Heart Will Go On|Titanic
@@ -1528,7 +1513,7 @@ The Proclaimers|I'm Gonna Be (500 Miles)|Benny & Joon
 Goblin|Suspiria|Suspiria
 Joe Hisaishi|Summer|L'Été de Kikujiro
 ` },
-{ id: 'disney', name: 'Disney & Pixar', hint: 'disney', lang: 'fr', list: `
+{ id: 'disney', name: 'Disney & Pixar', ctx: 'work', hint: 'disney', lang: 'fr', list: `
 |Libérée, délivrée|La Reine des neiges
 |Je voudrais un bonhomme de neige|La Reine des neiges
 |L'amour est un cadeau|La Reine des neiges
@@ -1574,7 +1559,6 @@ Phil Collins|Toujours dans mon cœur|Tarzan
 Phil Collins|Deux mondes|Tarzan
 Phil Collins|Enfant de l'homme|Tarzan
 Phil Collins|Je veux savoir|Tarzan
-Phil Collins|Bienvenue|Frère des ours
 |Je suis ton ami|Toy Story
 |Quand elle m'aimait|Toy Story 2
 |J'ai un rêve|Raiponce
@@ -1660,7 +1644,6 @@ Gustavo Santaolalla|All Gone|The Last of Us
 Yoko Shimomura|Dearly Beloved|Kingdom Hearts
 Hikaru Utada|Simple And Clean|Kingdom Hearts
 Hikaru Utada|Sanctuary|Kingdom Hearts II
-Imagine Dragons|Enemy|Arcane
 Imagine Dragons|Warriors|League of Legends
 Against The Current|Legends Never Die|League of Legends
 K/DA|POP/STARS|League of Legends
@@ -1705,7 +1688,6 @@ Kow Otani|The Colossus|Shadow of the Colossus
 Kow Otani|The Opened Way|Shadow of the Colossus
 Jack Wall|Vigil|Mass Effect
 Sam Hulick|Leaving Earth|Mass Effect 3
-Petri Alanko|Alan Wake|Alan Wake
 Poets of the Fall|Late Goodbye|Max Payne 2
 Poets of the Fall|War|Alan Wake
 Old Gods of Asgard|Take Control|Alan Wake
@@ -2039,8 +2021,6 @@ Amaranthe|Drop Dead Cynical
 Lacuna Coil|Our Truth
 Mass Hysteria|Furia
 Ultra Vomit|Kammthaar
-Wardruna|Helvegen
-Heilung|Krigsgaldr
 @Metallica #15
 @Iron Maiden #15
 @Black Sabbath #12
@@ -2083,13 +2063,11 @@ Heilung|Krigsgaldr
 @Wintersun #6
 @Behemoth #8
 @Dimmu Borgir #8
-@Ghost #12
 @Architects #8
 @Parkway Drive #8
 @Bring Me the Horizon #10
 @Lorna Shore #6
 @BABYMETAL #8
-@Avatar #8
 @Dagoba #6
 @Mass Hysteria #8
 ` },
